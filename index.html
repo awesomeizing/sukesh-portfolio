@@ -1,647 +1,2224 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sukesh: digital marketing portfolio</title>
-  <meta name="description"
-    content="Sukesh is a final-year CS student applying for digital marketing internships. Four case studies: brand strategy, social campaign, Meta Ads simulation, and an independent SEO audit.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUKESH — Creative Technologist, Strategy &amp; Product Engineering</title>
+  <meta name="description" content="Sukesh — Creative technologist in Bengaluru combining digital marketing intelligence, brand design, product thinking, and full-stack AI engineering." />
+  <meta property="og:title" content="SUKESH — Creative Technologist &amp; Brand Strategist" />
+  <meta property="og:description" content="Strategy meets creativity. Technology meets imagination. Integrated marketing campaigns, SEO audits, AI desktop products, and IoT systems." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://awesomeizing.github.io/sukesh-portfolio/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/awesomeizing/sukesh-portfolio/main/assets/og-image.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Sukesh: digital marketing portfolio">
-  <meta property="og:description"
-    content="Brand strategy, social campaign, Meta Ads simulation, and an independent SEO audit — four case studies by a final-year CS student seeking a digital marketing internship.">
-  <meta property="og:image" content="assets/og-image.webp">
-  <meta property="og:type" content="website">
+  <!-- Editorial & Technical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <!-- Exact Query-Free CDN Libraries -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
-  <!-- Google Fonts: Bricolage Grotesque + DM Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap"
-    rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #F4F1EA;
+      --alabaster: #FAF8F3;
+      --sandstone: #D8C9B5;
+      --sand-deep: #B99B79;
+      --clay: #A96B43;
+      --ink: #161513;
+      --ink-muted: #5F5951;
+      --hairline: rgba(22, 21, 19, 0.12);
+      --hairline-strong: rgba(22, 21, 19, 0.22);
+      --font-display: 'Antonio', 'Inter', sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
 
-  <link rel="stylesheet" href="style.css">
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--ivory);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      line-height: 0.92;
+    }
+
+    .font-serif-editorial {
+      font-family: var(--font-serif);
+    }
+
+    .font-mono-tech {
+      font-family: var(--font-mono);
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.032;
+      background-image: radial-gradient(rgba(22, 21, 19, 0.65) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
+
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease, padding 0.35s ease;
+    }
+
+    .site-nav.scrolled {
+      background-color: rgba(244, 241, 234, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.8125rem;
+      letter-spacing: 0.01em;
+      color: var(--ink-muted);
+      transition: color 0.25s ease;
+      padding: 0.35rem 0.1rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--ink);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .magnetic-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      will-change: transform;
+      cursor: pointer;
+    }
+
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(180deg, #E8DFD2 0%, #EFE9DF 55%, #DDD1BF 100%);
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    .hero-fallback-arch {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 65% 50% at 50% 42%, rgba(255, 250, 240, 0.92), rgba(226, 214, 198, 0.45) 60%, rgba(196, 180, 159, 0.35)),
+        linear-gradient(180deg, #E7DEC9 0%, #F1EBE0 60%, #D9CBB7 100%);
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(244, 241, 234, 0.32) 0%, rgba(244, 241, 234, 0.0) 24%, rgba(244, 241, 234, 0.0) 68%, rgba(244, 241, 234, 0.95) 100%);
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.35); opacity: 0.45; }
+    }
+    .status-pulse {
+      animation: pulseSoft 2.6s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      45% { transform: scaleY(1); transform-origin: top; }
+      55% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+    .scroll-line-anim {
+      animation: scrollLine 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+
+    .showcase-strip {
+      border-top: 1px solid var(--hairline);
+      transition: background-color 0.4s ease;
+    }
+
+    .gallery-track {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 0.5rem;
+    }
+    .gallery-track::-webkit-scrollbar {
+      display: none;
+    }
+    .gallery-slide {
+      scroll-snap-align: start;
+      flex-shrink: 0;
+    }
+
+    .img-frame {
+      overflow: hidden;
+      background-color: #E8E2D6;
+      position: relative;
+    }
+    .img-frame img {
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .img-frame:hover img {
+      transform: scale(1.035);
+    }
+
+    .interlude-band {
+      position: relative;
+      background: linear-gradient(125deg, #2D261F 0%, #44372B 48%, #241E19 100%);
+      overflow: hidden;
+    }
+    .interlude-shelves {
+      position: absolute;
+      inset: 0;
+      opacity: 0.22;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(216, 201, 181, 0.22) 0px, rgba(216, 201, 181, 0.22) 1px, transparent 1px, transparent 120px),
+        repeating-linear-gradient(0deg, rgba(216, 201, 181, 0.26) 0px, rgba(216, 201, 181, 0.26) 1px, transparent 1px, transparent 84px);
+    }
+
+    .archive-row {
+      border-bottom: 1px solid var(--hairline);
+      transition: background-color 0.25s ease, padding-left 0.25s ease;
+    }
+    .archive-row:hover {
+      background-color: rgba(216, 201, 181, 0.22);
+    }
+
+    .case-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(22, 21, 19, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+    .case-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .case-modal-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(1040px, 100vw);
+      background: var(--ivory);
+      z-index: 81;
+      transform: translateX(100%);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      box-shadow: -20px 0 60px rgba(22, 21, 19, 0.22);
+    }
+    .case-modal-panel.open {
+      transform: translateX(0);
+    }
+
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(16, 15, 13, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    @keyframes packetFlow {
+      0% { stroke-dashoffset: 36; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .flow-line {
+      stroke-dasharray: 6 6;
+      animation: packetFlow 1.2s linear infinite;
+    }
+    .flow-line-paused {
+      animation-play-state: paused;
+      stroke-dasharray: 4 4;
+    }
+
+    .toast-pill {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast-pill.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
+<body class="selection:bg-[#D8C9B5] selection:text-[#161513]">
+  <div class="grain-overlay" aria-hidden="true"></div>
 
-<body>
+  <!-- FLOATING MINIMAL NAVIGATION -->
+  <header id="top-nav" class="site-nav py-4 px-5 md:px-10">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="#home" class="font-display text-xl md:text-2xl tracking-tight text-[#161513] shrink-0">SUKESH</a>
+        <span class="hidden lg:inline-flex items-center gap-2 text-xs text-[#5F5951] border-l border-[#161513]/15 pl-4 truncate">
+          <span class="relative flex h-2 w-2">
+            <span class="status-pulse absolute inline-flex h-full w-full rounded-full bg-emerald-600 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-700"></span>
+          </span>
+          Creative Technologist · Bengaluru, India
+        </span>
+      </div>
 
-  <!-- Skip link -->
-  <a class="skip-link" href="#main">Skip to main content</a>
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#work" class="nav-link" data-section="work">Selected Work</a>
+        <a href="#experiments" class="nav-link" data-section="experiments">Experiments</a>
+        <a href="#journey" class="nav-link" data-section="journey">Journey</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
 
-  <!-- ===== TOP BAR ===== -->
-  <header class="topbar" role="banner">
-    <span class="topbar__name">Sukesh</span>
-    <nav class="topbar__nav" aria-label="Page sections">
-      <a href="#work">Work</a>
-      <a href="#seo">SEO</a>
-      <a href="#design">Design</a>
-      <a href="#leadership">Leadership</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Toggle theme">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="5" class="sun-icon" />
-        <line x1="12" y1="2" x2="12" y2="4" class="sun-ray" />
-        <line x1="12" y1="20" x2="12" y2="22" class="sun-ray" />
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" class="sun-ray" />
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" class="sun-ray" />
-        <line x1="2" y1="12" x2="4" y2="12" class="sun-ray" />
-        <line x1="20" y1="12" x2="22" y2="12" class="sun-ray" />
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" class="sun-ray" />
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" class="sun-ray" />
-        <path class="moon-icon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-      </svg>
-    </button>
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex magnetic-btn text-xs font-medium px-4 py-2 rounded-full bg-[#161513] text-[#FAF8F3] hover:bg-[#3A342D]">
+          <span>Let's Talk</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2 rounded-full border border-[#161513]/15 bg-[#FAF8F3]/80 text-[#161513]">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden mt-3 rounded-2xl bg-[#FAF8F3]/95 backdrop-blur-xl border border-[#161513]/12 p-5 shadow-xl">
+      <div class="flex flex-col gap-3">
+        <a href="#home" class="mobile-nav-link text-base font-medium py-1.5 border-b border-[#161513]/8">Home</a>
+        <a href="#about" class="mobile-nav-link text-base font-medium py-1.5 border-b border-[#161513]/8">About</a>
+        <a href="#work" class="mobile-nav-link text-base font-medium py-1.5 border-b border-[#161513]/8">Selected Work</a>
+        <a href="#experiments" class="mobile-nav-link text-base font-medium py-1.5 border-b border-[#161513]/8">Experiments</a>
+        <a href="#journey" class="mobile-nav-link text-base font-medium py-1.5 border-b border-[#161513]/8">Journey</a>
+        <a href="#contact" class="mobile-nav-link text-base font-medium py-1.5">Contact</a>
+      </div>
+    </div>
   </header>
 
-  <!-- ===== MAIN ===== -->
-  <main id="main">
+  <main>
+    <!-- PART 4: HERO — IMMERSIVE ARCHITECTURAL 3D GALLERY -->
+    <section id="home" class="hero-section flex flex-col justify-between">
+      <div class="hero-fallback-arch" aria-hidden="true"></div>
+      <canvas id="hero-canvas" aria-label="Interactive 3D architectural gallery with sunlit sculpture"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
 
-    <!-- ===== HERO ===== -->
-    <section class="hero" aria-label="Introduction">
-      <div class="hero__text">
-        <h1 class="hero__name">Sukesh</h1>
-        <p class="hero__tagline">I plan social and performance campaigns, then design and model them.</p>
-        <p class="hero__sub">Final-year Computer Science student seeking a social media and performance marketing
-          internship in India.</p>
+      <div class="relative z-10 pt-24 md:pt-28 px-5 md:px-10 max-w-[1440px] w-full mx-auto flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-[#5F5951]">
+        <span>Exhibition 01 — Bengaluru</span>
+        <span class="hidden sm:inline">Move cursor to orbit sculpture</span>
+        <span>Open for 2026–27 Roles</span>
+      </div>
 
-        <p class="disclosure disclosure--fictional">
-          <strong>Heads up:</strong> AeroRun is a fictional brand. All AeroRun work below is self-initiated concept work
-          — not a real client, not commissioned by Nike. Every result is simulated or a target, not real performance
-          data.
+      <div class="relative z-10 px-5 md:px-10 max-w-[1440px] w-full mx-auto my-auto pointer-events-none select-none flex flex-col items-center text-center">
+        <p class="hero-reveal text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#5F5951] mb-3 font-medium">
+          Digital Marketing · Brand Design · Product Engineering
+        </p>
+        <h1 class="hero-reveal font-display text-[clamp(4.5rem,14vw,12.5rem)] text-[#161513]/92 leading-[0.86] tracking-[-0.03em] drop-shadow-[0_12px_36px_rgba(244,241,234,0.6)]">
+          SUKESH
+        </h1>
+      </div>
+
+      <div class="relative z-10 pb-8 md:pb-12 px-5 md:px-10 max-w-[1440px] w-full mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+          <div class="md:col-span-6 lg:col-span-5 hero-reveal">
+            <p class="font-serif-editorial italic text-2xl sm:text-3xl text-[#161513] leading-snug mb-2.5">
+              Strategy meets creativity. Technology meets imagination.
+            </p>
+            <p class="text-sm sm:text-[15px] text-[#4A453E] leading-relaxed max-w-lg">
+              I'm Sukesh — exploring the intersection of digital marketing, design and technology. I develop ideas into campaigns, experiences and products.
+            </p>
+          </div>
+
+          <div class="md:col-span-6 lg:col-span-7 flex flex-wrap items-center md:justify-end gap-3 hero-reveal">
+            <a href="#work" class="magnetic-btn px-6 py-3.5 rounded-full bg-[#161513] text-[#FAF8F3] text-sm font-medium hover:bg-[#342E27] shadow-sm">
+              <span>Explore Work</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#contact" class="magnetic-btn px-6 py-3.5 rounded-full border border-[#161513]/25 bg-[#FAF8F3]/75 backdrop-blur-md text-[#161513] text-sm font-medium hover:bg-[#FAF8F3]">
+              <span>Contact</span>
+            </a>
+            <div class="hidden lg:flex items-center gap-3 ml-6 pl-6 border-l border-[#161513]/15 text-[11px] uppercase tracking-[0.16em] text-[#5F5951]">
+              <span>Scroll</span>
+              <span class="block w-[1.5px] h-9 bg-[#161513]/15 relative overflow-hidden">
+                <span class="scroll-line-anim absolute inset-0 bg-[#161513]"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC TYPOGRAPHIC STATEMENT -->
+    <section id="manifesto" class="relative py-24 md:py-36 px-5 md:px-10 bg-[#FAF8F3] border-t border-[#161513]/10 overflow-hidden">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="flex flex-wrap items-start justify-between gap-4 text-xs text-[#5F5951] mb-12 md:mb-16">
+          <div>
+            <p class="font-medium text-[#161513]">Based in Bengaluru, India</p>
+            <p>B.E. Computer Science · Expected Aug 2027</p>
+          </div>
+          <div class="text-left sm:text-right">
+            <p class="font-medium text-[#161513]">Dual-Track Creative Technologist</p>
+            <p>Campaign Strategy · Brand Systems · AI &amp; Full-Stack</p>
+          </div>
+        </div>
+
+        <div class="relative flex flex-col items-center justify-center text-center py-4 md:py-10">
+          <div id="manifesto-orb" aria-hidden="true" class="hidden md:flex items-center justify-center w-20 h-20 rounded-full pointer-events-none absolute z-20 transition-transform duration-300 ease-out" style="background: radial-gradient(circle at 32% 30%, #FAF8F3 0%, #D8C9B5 48%, #A96B43 100%); box-shadow: 0 14px 30px rgba(169,107,67,0.28); left: 50%; top: 45%; transform: translate(-50%, -50%);">
+            <span class="w-3 h-3 rounded-full bg-[#161513]/80"></span>
+          </div>
+
+          <button id="manifesto-toggle" type="button" class="group relative z-10 focus:outline-none cursor-pointer" aria-label="Switch perspective headline">
+            <span id="manifesto-text" class="block font-display text-[clamp(3.1rem,10.5vw,9.4rem)] text-[#161513] leading-[0.88] tracking-[-0.025em] transition-opacity duration-300">
+              CREATIVE<br />TECHNOLOGIST<br />&amp; STRATEGIST
+            </span>
+            <span class="mt-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-[#5F5951] group-hover:text-[#161513] transition-colors">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#A96B43]"></span>
+              <span>Click to shift lens</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITORIAL ABOUT & POSITIONING -->
+    <section id="about" class="py-20 md:py-32 px-5 md:px-10 bg-[#F4F1EA] border-t border-[#161513]/10">
+      <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-7 reveal-up">
+          <p class="text-xs uppercase tracking-[0.18em] text-[#A96B43] font-medium mb-4">01 / Positioning</p>
+          <h2 class="text-2xl sm:text-3xl md:text-[2.35rem] font-normal text-[#161513] leading-[1.22] tracking-[-0.015em] mb-8">
+            A creative technologist combining marketing intelligence, product thinking and engineering to build meaningful digital experiences.
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-[15px] text-[#4E4942] leading-relaxed">
+            <p>
+              I'm a final-year Computer Science student at <strong class="font-medium text-[#161513]">Global Academy of Technology, Bengaluru</strong> (expected graduation August 2027). Rather than treating marketing and engineering as separate lanes, I use each to sharpen the other: Python crawlers power my SEO audits, financial models validate my campaign budgets, and design systems anchor the desktop and web products I ship.
+            </p>
+            <p>
+              Across my work, I've planned end-to-end launch campaigns with 50 finished creatives, audited a live D2C sneaker storefront, architected a zero-trust AIOps observability system, benchmarked Vision Transformers for fashion classification, led a 4-member IoT hardware team, and directed my college fashion team to a 2nd-place finish.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-6 reveal-up">
+          <div class="rounded-2xl bg-[#FAF8F3] border border-[#161513]/10 p-7 sm:p-8 shadow-[0_12px_32px_rgba(22,21,19,0.04)]">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-[11px] uppercase tracking-[0.16em] text-[#5F5951]">Active Lens</span>
+              <button id="lens-next-btn" type="button" class="text-xs font-medium text-[#161513] hover:text-[#A96B43] inline-flex items-center gap-1 cursor-pointer">
+                <span>Cycle role</span>
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="min-h-[116px] flex flex-col justify-center">
+              <span id="lens-pill" class="inline-block self-start px-3 py-1 rounded-full text-xs font-medium bg-[#EBD9BE] text-[#161513] mb-3">
+                Brand &amp; Growth
+              </span>
+              <h3 id="lens-title" class="font-display text-4xl sm:text-5xl text-[#161513] leading-none">
+                CAMPAIGN STRATEGIST
+              </h3>
+              <p id="lens-desc" class="text-sm text-[#5F5951] mt-3 leading-relaxed">
+                Personas, positioning, 30-day social systems, Meta Ads unit economics, and technical SEO audits.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-[#FAF8F3] border border-[#161513]/10 p-5">
+              <p class="text-[11px] uppercase tracking-[0.15em] text-[#A96B43] mb-2">Creative &amp; Marketing</p>
+              <ul class="text-xs text-[#4E4942] space-y-1.5">
+                <li>• Integrated Campaign Strategy</li>
+                <li>• Social Media &amp; Content Pillars</li>
+                <li>• Meta Ads &amp; Funnel Modeling</li>
+                <li>• Technical SEO &amp; Brand Design</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl bg-[#FAF8F3] border border-[#161513]/10 p-5">
+              <p class="text-[11px] uppercase tracking-[0.15em] text-[#161513] mb-2">Technology &amp; Product</p>
+              <ul class="text-xs text-[#4E4942] space-y-1.5">
+                <li>• AI Desktop &amp; Full-Stack Apps</li>
+                <li>• Computer Vision (CNN / ViT)</li>
+                <li>• Zero-Trust AIOps Telemetry</li>
+                <li>• ESP32 IoT &amp; Automation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK — 6 BESPOKE FLAGSHIP SHOWCASES -->
+    <section id="work" class="pt-16 pb-10 bg-[#F4F1EA]">
+      <div class="max-w-[1440px] mx-auto px-5 md:px-10 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] text-[#A96B43] font-medium mb-2">02 / Selected Work</p>
+          <h2 class="font-display text-5xl sm:text-6xl md:text-7xl text-[#161513]">FLAGSHIP CASE STUDIES</h2>
+        </div>
+
+        <div role="tablist" aria-label="Filter flagship projects" class="flex flex-wrap items-center gap-2">
+          <button type="button" class="work-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-[#161513] text-[#FAF8F3] transition-colors cursor-pointer" data-filter="all">All (6)</button>
+          <button type="button" class="work-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-[#FAF8F3] text-[#5F5951] border border-[#161513]/12 hover:text-[#161513] transition-colors cursor-pointer" data-filter="marketing">Marketing &amp; SEO (2)</button>
+          <button type="button" class="work-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-[#FAF8F3] text-[#5F5951] border border-[#161513]/12 hover:text-[#161513] transition-colors cursor-pointer" data-filter="product">Product &amp; Systems (2)</button>
+          <button type="button" class="work-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-[#FAF8F3] text-[#5F5951] border border-[#161513]/12 hover:text-[#161513] transition-colors cursor-pointer" data-filter="ai-iot">AI &amp; IoT (2)</button>
+        </div>
+      </div>
+
+      <!-- FLAGSHIP 01: AERORUN -->
+      <article class="showcase-strip py-12 md:py-16 bg-[#FAF8F3]" data-category="marketing">
+        <div class="max-w-[1440px] mx-auto px-5 md:px-10">
+          <div class="mb-5 inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFE7DA] border border-[#161513]/10 text-[11px] text-[#5F5951]">
+            <i data-lucide="info" class="w-3.5 h-3.5 text-[#A96B43]"></i>
+            <span><strong class="text-[#161513] font-medium">Concept Disclosure:</strong> AeroRun is a fictional ₹5,999 concept sneaker brand. All performance results are simulated — independent educational work, not an official Nike campaign.</span>
+          </div>
+
+          <div class="gallery-track">
+            <div class="gallery-slide w-[86vw] sm:w-[440px] h-[340px] sm:h-[380px] rounded-2xl bg-[#1A1816] text-[#FAF8F3] p-7 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-[#D8C9B5]">
+                <span>Integrated Campaign · 3 Chapters</span>
+                <span>₹5,999 Concept</span>
+              </div>
+              <div>
+                <h3 class="font-display text-5xl sm:text-6xl leading-[0.88] mb-3">AERORUN</h3>
+                <p class="text-sm text-[#D8C9B5]/90 leading-relaxed">
+                  End-to-end launch strategy (₹1,00,000 budget, 32-page report), 30-day IG/FB social suite (50 creatives, 8 Reel scripts, 28 captions), and 3-scenario Meta Ads simulation (₹1,695 expected CPA vs ₹1,738 break-even).
+                </p>
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-4 border-t border-white/12 text-center">
+                <div>
+                  <p class="font-display text-2xl text-[#EBD9BE]">32p</p>
+                  <p class="text-[10px] uppercase tracking-wider text-white/60">Strategy PDF</p>
+                </div>
+                <div>
+                  <p class="font-display text-2xl text-[#EBD9BE]">50</p>
+                  <p class="text-[10px] uppercase tracking-wider text-white/60">IG Creatives</p>
+                </div>
+                <div>
+                  <p class="font-display text-2xl text-[#EBD9BE]">₹1,695</p>
+                  <p class="text-[10px] uppercase tracking-wider text-white/60">Sim. CPA</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-slide w-[82vw] sm:w-[460px] h-[340px] sm:h-[380px] rounded-2xl img-frame border border-[#161513]/10 cursor-pointer" data-lightbox="assets/p01-positioning-map.webp" data-caption="AeroRun Chapter A — Competitive Positioning Map (₹5,999 Indian Metro Sneaker)">
+              <img loading="lazy" src="assets/p01-positioning-map.webp" alt="AeroRun Competitive Positioning Map" class="w-full h-full object-cover" />
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full text-[11px] bg-[#161513]/80 text-[#FAF8F3] backdrop-blur-sm">Ch. A · Positioning Map</span>
+            </div>
+
+            <div class="gallery-slide w-[82vw] sm:w-[460px] h-[340px] sm:h-[380px] rounded-2xl img-frame border border-[#161513]/10 cursor-pointer" data-lightbox="https://raw.githubusercontent.com/awesomeizing/AeroRun-Social/main/creatives/overview-feed-grid.png" data-caption="AeroRun Chapter B — 30-Day Instagram Feed Grid Overview (50 Finished Creatives)">
+              <img loading="lazy" src="https://raw.githubusercontent.com/awesomeizing/AeroRun-Social/main/creatives/overview-feed-grid.png" alt="AeroRun 30-Day Social Feed Grid" class="w-full h-full object-cover" />
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full text-[11px] bg-[#161513]/80 text-[#FAF8F3] backdrop-blur-sm">Ch. B · 30-Day Social Grid</span>
+            </div>
+
+            <div class="gallery-slide w-[82vw] sm:w-[460px] h-[340px] sm:h-[380px] rounded-2xl img-frame border border-[#161513]/10 cursor-pointer" data-lightbox="assets/p03-ads-overview.webp" data-caption="AeroRun Chapter C — Meta Ads Suite (6 Ad Mockups &amp; 3-Scenario Model)">
+              <img loading="lazy" src="assets/p03-ads-overview.webp" alt="AeroRun Meta Ads Overview" class="w-full h-full object-cover" />
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full text-[11px] bg-[#161513]/80 text-[#FAF8F3] backdrop-blur-sm">Ch. C · Meta Ads Suite</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-[#161513]/12 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-4 flex items-baseline gap-4">
+              <span class="font-mono-tech text-xs text-[#A96B43]">01</span>
+              <div>
+                <h4 class="text-lg font-medium text-[#161513]">AeroRun — Integrated Marketing Campaign</h4>
+                <p class="text-xs text-[#5F5951]">Launch Strategy · 30-Day Social · Meta Ads Simulation</p>
+              </div>
+            </div>
+            <div class="md:col-span-3 text-xs text-[#5F5951]">
+              <span class="block text-[#161513] font-medium">3 Repositories Unified</span>
+              <span>AeroRun · AeroRun-Social · AeroRun-Meta-Ads</span>
+            </div>
+            <div class="md:col-span-5 flex flex-wrap items-center md:justify-end gap-3">
+              <button type="button" class="open-case-btn magnetic-btn px-5 py-2.5 rounded-full bg-[#161513] text-[#FAF8F3] text-xs font-medium hover:bg-[#3A342D]" data-case="aerorun">
+                <span>Explore 3-Chapter Case Study</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+              <a href="https://github.com/awesomeizing/AeroRun" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[#5F5951] hover:text-[#161513] underline underline-offset-4">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- FLAGSHIP 02: COMET SEO AUDIT -->
+      <article class="showcase-strip py-12 md:py-16 bg-[#F4F1EA]" data-category="marketing">
+        <div class="max-w-[1440px] mx-auto px-5 md:px-10">
+          <div class="mb-5 inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF8F3] border border-[#161513]/10 text-[11px] text-[#5F5951]">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#A96B43]"></i>
+            <span><strong class="text-[#161513] font-medium">Independent Audit:</strong> Uncommissioned technical SEO audit of wearcomet.com (crawled Nov 24, 2026) — not endorsed by Comet; recommendations are not claimed as implemented.</span>
+          </div>
+
+          <div class="gallery-track">
+            <div class="gallery-slide w-[86vw] sm:w-[440px] h-[340px] sm:h-[380px] rounded-2xl bg-[#EAE3D5] border border-[#161513]/10 text-[#161513] p-7 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-[#5F5951]">
+                <span>Technical SEO · Python + Lighthouse</span>
+                <span>wearcomet.com</span>
+              </div>
+              <div>
+                <h3 class="font-display text-5xl sm:text-6xl leading-[0.88] mb-3">COMET SEO AUDIT</h3>
+                <p class="text-sm text-[#4E4942] leading-relaxed">
+                  Custom Python site crawl across 28 pages, Lighthouse audits across 3 page templates (Homepage, Collection, Product), 8-tab Excel workbook, 90-day growth roadmap, and 3 buyer-intent SEO articles.
+                </p>
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-4 border-t border-[#161513]/12 text-center">
+                <div>
+                  <p class="font-display text-2xl text-[#A96B43]">58%</p>
+                  <p class="text-[10px] uppercase tracking-wider text-[#5F5951]">Missing Alt Text</p>
+                </div>
+                <div>
+                  <p class="font-display text-2xl text-[#161513]">7</p>
+                  <p class="text-[10px] uppercase tracking-wider text-[#5F5951]">No Meta Desc.</p>
+                </div>
+                <div>
+                  <p class="font-display text-2xl text-[#161513]">90d</p>
+                  <p class="text-[10px] uppercase tracking-wider text-[#5F5951]">Growth Roadmap</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-slide w-[82vw] sm:w-[460px] h-[340px] sm:h-[380px] rounded-2xl img-frame border border-[#161513]/10 cursor-pointer" data-lightbox="assets/p04-01-seo-score-dashboard.webp" data-caption="Comet SEO Audit — Overall SEO Score Dashboard">
+              <img loading="lazy" src="assets/p04-01-seo-score-dashboard.webp" alt="Comet SEO Score Dashboard" class="w-full h-full object-cover" />
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full text-[11px] bg-[#161513]/80 text-[#FAF8F3]">SEO Score Dashboard</span>
+            </div>
+
+            <div class="gallery-slide w-[82vw] sm:w-[460px] h-[340px] sm:h-[380px] rounded-2xl img-frame border border-[#161513]/10 cursor-pointer" data-lightbox="assets/p04-02-issues-breakdown.webp" data-caption="Comet SEO Audit — Technical Issues &amp; Boilerplate Heading Breakdown">
+              <img loading="lazy" src="assets/p04-02-issues-breakdown.webp" alt="Comet Technical Issues Breakdown" class="w-full h-full object-cover" />
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full text-[11px] bg-[#161513]/80 text-[#FAF8F3]">Technical Breakdown</span>
+            </div>
+
+            <div class="gallery-slide w-[82vw] sm:w-[460px] h-[340px] sm:h-[380px] rounded-2xl img-frame border border-[#161513]/10 cursor-pointer" data-lightbox="assets/p04-04-roadmap.webp" data-caption="Comet SEO Audit — 90-Day Organic Growth Roadmap">
+              <img loading="lazy" src="assets/p04-04-roadmap.webp" alt="Comet 90-Day SEO Roadmap" class="w-full h-full object-cover" />
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full text-[11px] bg-[#161513]/80 text-[#FAF8F3]">90-Day Roadmap</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-[#161513]/12 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-4 flex items-baseline gap-4">
+              <span class="font-mono-tech text-xs text-[#A96B43]">02</span>
+              <div>
+                <h4 class="text-lg font-medium text-[#161513]">Comet SEO Audit</h4>
+                <p class="text-xs text-[#5F5951]">Python Crawling · Lighthouse · Content Strategy</p>
+              </div>
+            </div>
+            <div class="md:col-span-3 text-xs text-[#5F5951]">
+              <span class="block text-[#161513] font-medium">Deliverables</span>
+              <span>15p Report · 8-Tab Excel · 3 SEO Articles</span>
+            </div>
+            <div class="md:col-span-5 flex flex-wrap items-center md:justify-end gap-3">
+              <button type="button" class="open-case-btn magnetic-btn px-5 py-2.5 rounded-full bg-[#161513] text-[#FAF8F3] text-xs font-medium hover:bg-[#3A342D]" data-case="comet">
+                <span>Inspect Audit Findings</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+              <a href="https://github.com/awesomeizing/Comet-SEO-Audit" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[#5F5951] hover:text-[#161513] underline underline-offset-4">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- FLAGSHIP 03: KLAY / AI SHORTS STUDIO -->
+      <article class="showcase-strip py-12 md:py-16 bg-[#171614] text-[#FAF8F3]" data-category="product">
+        <div class="max-w-[1440px] mx-auto px-5 md:px-10">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.18em] text-[#D8C9B5]">Flagship Product · Private Repository</span>
+              <h3 class="font-display text-5xl sm:text-6xl text-[#FAF8F3] mt-1">KLAY — AI SHORTS STUDIO</h3>
+            </div>
+            <p class="text-xs text-[#D8C9B5]/80 max-w-md leading-relaxed">
+              Local-first Electron + React desktop studio combining FFmpeg rendering, Faster-Whisper transcription, animated captions, and Gemini AI metadata generation. Source repository is private; interactive preview below demonstrates the documented workflow.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-white/12 bg-[#1F1E1B] overflow-hidden shadow-2xl">
+            <div class="px-4 py-3 bg-[#151412] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-[#FF5F56]/80"></span>
+                <span class="w-3 h-3 rounded-full bg-[#FFBD2E]/80"></span>
+                <span class="w-3 h-3 rounded-full bg-[#27C93F]/80"></span>
+                <span class="ml-3 font-mono-tech text-[11px] text-white/60">KLAY Studio v1.0 · Local-First Engine (FFmpeg + Faster-Whisper)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" class="klay-aspect-btn px-2.5 py-1 rounded text-[11px] font-mono-tech bg-[#D8C9B5] text-[#161513] font-medium cursor-pointer" data-aspect="9:16">9:16 Vertical</button>
+                <button type="button" class="klay-aspect-btn px-2.5 py-1 rounded text-[11px] font-mono-tech bg-white/8 text-white/70 hover:bg-white/15 cursor-pointer" data-aspect="1:1">1:1 Square</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              <div class="lg:col-span-5 p-6 flex flex-col items-center justify-center bg-[#141311] border-b lg:border-b-0 lg:border-r border-white/10">
+                <div id="klay-preview-frame" class="relative w-[220px] h-[340px] rounded-xl overflow-hidden border border-white/15 transition-all duration-300 flex flex-col justify-between p-4" style="background: linear-gradient(155deg, #2D251E 0%, #4E3C2D 50%, #1B1917 100%);">
+                  <div class="flex items-center justify-between text-[10px] font-mono-tech text-white/60">
+                    <span>REC · 60fps</span>
+                    <span id="klay-timecode">00:08.4</span>
+                  </div>
+                  <div class="my-auto text-center px-2">
+                    <p id="klay-caption-display" class="font-display text-2xl leading-tight tracking-wide text-[#FAF8F3] drop-shadow-[0_4px_14px_rgba(0,0,0,0.85)]">
+                      LOCAL-FIRST <span class="text-[#EBD9BE]">AI VIDEO</span> PIPELINE
+                    </p>
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] text-white/55">
+                    <span>Faster-Whisper Sync</span>
+                    <span>9:16 Auto-Reframe</span>
+                  </div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                  <button type="button" class="klay-style-btn px-3 py-1 rounded-full text-[11px] bg-[#D8C9B5] text-[#161513] font-medium cursor-pointer" data-style="kinetic">Kinetic Bold</button>
+                  <button type="button" class="klay-style-btn px-3 py-1 rounded-full text-[11px] bg-white/10 text-white/75 hover:bg-white/20 cursor-pointer" data-style="editorial">Editorial Serif</button>
+                  <button type="button" class="klay-style-btn px-3 py-1 rounded-full text-[11px] bg-white/10 text-white/75 hover:bg-white/20 cursor-pointer" data-style="karaoke">Karaoke Pop</button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 p-6 flex flex-col justify-between gap-6">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-[11px] uppercase tracking-[0.15em] text-[#D8C9B5]">Multi-Track Timeline Scrubber</span>
+                    <span class="font-mono-tech text-[11px] text-white/55">Drag to preview synced captions</span>
+                  </div>
+                  <input id="klay-scrubber" type="range" min="0" max="100" value="32" aria-label="Scrub KLAY video timeline" class="w-full accent-[#D8C9B5] cursor-pointer mb-4" />
+                  <div class="space-y-2.5 font-mono-tech text-[11px]">
+                    <div class="p-2.5 rounded-lg bg-[#2A2723] border border-white/8 flex items-center justify-between">
+                      <span class="text-[#EBD9BE]">V1 · Source Clip (Reframed)</span>
+                      <span class="text-white/45">FFmpeg libx264 · 1080×1920</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-[#2A2723] border border-[#A96B43]/40 flex items-center justify-between">
+                      <span class="text-[#F4B98C]">T1 · Faster-Whisper Word Timestamps</span>
+                      <span class="text-white/45">Word-level ASS / Canvas</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-[#2A2723] border border-white/8 flex items-center justify-between">
+                      <span class="text-emerald-300">A1 · Normalized Voiceover</span>
+                      <span class="text-white/45">-14 LUFS Loudness</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rounded-xl bg-[#151412] border border-white/10 p-4">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-[11px] uppercase tracking-[0.14em] text-[#D8C9B5]">Gemini AI Metadata &amp; Publish Queue</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-white/75">YouTube Shorts · Reels</span>
+                  </div>
+                  <p id="klay-meta-title" class="text-sm font-medium text-[#FAF8F3] mb-1">Title: "How Local-First AI Cuts Short-Form Editing Time in Half"</p>
+                  <p class="text-xs text-white/60">Related Automation: <span class="text-[#EBD9BE]">Youtube-Shorts</span> Python + YouTube Data API v3 + SQLite batch scheduler for staggered 3-hour publishing.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-white/12 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-4 flex items-baseline gap-4">
+              <span class="font-mono-tech text-xs text-[#D8C9B5]">03</span>
+              <div>
+                <h4 class="text-lg font-medium text-[#FAF8F3]">KLAY / AI Shorts Studio</h4>
+                <p class="text-xs text-white/60">Electron · React · FFmpeg · Faster-Whisper · Gemini AI</p>
+              </div>
+            </div>
+            <div class="md:col-span-3 text-xs text-white/60">
+              <span class="block text-[#FAF8F3] font-medium">Brand Identity + Desktop App</span>
+              <span>Jul 2026 – Present · Private Repo</span>
+            </div>
+            <div class="md:col-span-5 flex flex-wrap items-center md:justify-end gap-3">
+              <button type="button" class="open-case-btn magnetic-btn px-5 py-2.5 rounded-full bg-[#FAF8F3] text-[#161513] text-xs font-medium hover:bg-[#D8C9B5]" data-case="klay">
+                <span>View Product Architecture</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARCHITECTURAL INTERLUDE BANNER -->
+      <div class="interlude-band py-24 md:py-32 px-5 md:px-10 text-[#FAF8F3] my-4">
+        <div class="interlude-shelves" aria-hidden="true"></div>
+        <div class="max-w-[1440px] mx-auto relative z-10">
+          <p class="text-xs uppercase tracking-[0.22em] text-[#D8C9B5] mb-5">Engineering Philosophy</p>
+          <p class="font-display text-[clamp(2.6rem,7.2vw,6.8rem)] leading-[0.9] max-w-5xl text-[#FAF8F3]">
+            FOCUS ON <span class="text-[#D8C9B5]">TRUTHFUL SYSTEMS</span>, MEASURED PERFORMANCE &amp; CRAFTED INTERFACES.
+          </p>
+        </div>
+      </div>
+
+      <!-- FLAGSHIP 04: VEILOPS -->
+      <article class="showcase-strip py-12 md:py-16 bg-[#FAF8F3]" data-category="product">
+        <div class="max-w-[1440px] mx-auto px-5 md:px-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div class="lg:col-span-8 rounded-2xl bg-[#161513] text-[#FAF8F3] p-6 sm:p-7 flex flex-col justify-between border border-[#161513]/15">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                  <span class="font-mono-tech text-[11px] text-[#D8C9B5] uppercase">CICADA 2026 Hackathon · Zero-Trust AIOps</span>
+                  <h3 class="font-display text-4xl sm:text-5xl mt-1">VEILOPS ARCHITECTURE</h3>
+                </div>
+                <button id="veilops-outage-btn" type="button" class="px-3.5 py-2 rounded-full text-xs font-mono-tech bg-[#A96B43] text-[#FAF8F3] hover:bg-[#c07c4f] transition-colors cursor-pointer">
+                  Simulate Cloud Outage
+                </button>
+              </div>
+
+              <div class="w-full overflow-x-auto py-2">
+                <svg viewBox="0 0 760 220" class="w-full min-w-[540px] h-auto" role="img" aria-label="VeilOps two-tier zero-trust observability flow">
+                  <rect x="12" y="16" width="445" height="188" rx="14" fill="#201E1B" stroke="#D8C9B5" stroke-opacity="0.35" stroke-dasharray="5 4" />
+                  <text x="28" y="38" fill="#D8C9B5" font-size="10" font-family="JetBrains Mono, monospace">TIER 1 · CUSTOMER PERIMETER (LOCAL COLLECTOR — ZERO RAW SECRETS EGRESS)</text>
+
+                  <rect x="28" y="56" width="124" height="58" rx="9" fill="#2B2824" stroke="#EBD9BE" stroke-opacity="0.4" />
+                  <text x="90" y="81" text-anchor="middle" fill="#FAF8F3" font-size="11" font-weight="600">Secret Scrubbing</text>
+                  <text x="90" y="98" text-anchor="middle" fill="#A99F92" font-size="9.5">PII / Keys / IPs Stay Local</text>
+
+                  <rect x="174" y="56" width="128" height="58" rx="9" fill="#2B2824" stroke="#EBD9BE" stroke-opacity="0.4" />
+                  <text x="238" y="81" text-anchor="middle" fill="#FAF8F3" font-size="11" font-weight="600">Signal Passport</text>
+                  <text x="238" y="98" text-anchor="middle" fill="#A99F92" font-size="9.5">Canonical SHA-256 Seal</text>
+
+                  <rect id="veilops-wal-box" x="324" y="56" width="118" height="58" rx="9" fill="#2B2824" stroke="#34D399" stroke-opacity="0.6" />
+                  <text x="383" y="81" text-anchor="middle" fill="#FAF8F3" font-size="11" font-weight="600">SQLite WAL</text>
+                  <text id="veilops-wal-status" x="383" y="98" text-anchor="middle" fill="#34D399" font-size="9.5">0 Backlog · Synced</text>
+
+                  <rect x="28" y="132" width="196" height="52" rx="9" fill="#25221E" stroke="#A96B43" stroke-opacity="0.5" />
+                  <text x="126" y="154" text-anchor="middle" fill="#F4B98C" font-size="10.5" font-weight="600">EWMA + Z-Score Anomaly</text>
+                  <text x="126" y="170" text-anchor="middle" fill="#A99F92" font-size="9.5">Breach → Alert p95: 1.15s</text>
+
+                  <rect x="246" y="132" width="196" height="52" rx="9" fill="#25221E" stroke="#A96B43" stroke-opacity="0.5" />
+                  <text x="344" y="154" text-anchor="middle" fill="#F4B98C" font-size="10.5" font-weight="600">Correlation &amp; Remediation</text>
+                  <text x="344" y="170" text-anchor="middle" fill="#A99F92" font-size="9.5">Policy-Gated Safe Actions</text>
+
+                  <rect x="498" y="16" width="250" height="188" rx="14" fill="#1D2220" stroke="#34D399" stroke-opacity="0.4" />
+                  <text x="514" y="38" fill="#6EE7B7" font-size="10" font-family="JetBrains Mono, monospace">TIER 2 · REGIONAL CLOUD</text>
+
+                  <rect x="516" y="56" width="214" height="58" rx="9" fill="#242C29" stroke="#34D399" stroke-opacity="0.45" />
+                  <text x="623" y="81" text-anchor="middle" fill="#FAF8F3" font-size="11" font-weight="600">Supabase Realtime + RLS</text>
+                  <text x="623" y="98" text-anchor="middle" fill="#A7F3D0" font-size="9.5">SHA-256 Digest Verified</text>
+
+                  <rect x="516" y="132" width="214" height="52" rx="9" fill="#242C29" stroke="#D8C9B5" stroke-opacity="0.35" />
+                  <text x="623" y="154" text-anchor="middle" fill="#FAF8F3" font-size="10.5" font-weight="600">Cyber Command Center</text>
+                  <text x="623" y="170" text-anchor="middle" fill="#A99F92" font-size="9.5">Event → Render p95: 1.84s</text>
+
+                  <line x1="152" y1="85" x2="174" y2="85" stroke="#D8C9B5" stroke-width="2" class="flow-line" />
+                  <line x1="302" y1="85" x2="324" y2="85" stroke="#D8C9B5" stroke-width="2" class="flow-line" />
+                  <line id="veilops-egress-line" x1="442" y1="85" x2="516" y2="85" stroke="#34D399" stroke-width="2.5" class="flow-line" />
+                  <line x1="623" y1="114" x2="623" y2="132" stroke="#6EE7B7" stroke-width="2" class="flow-line" />
+                </svg>
+              </div>
+              <p id="veilops-status-msg" class="text-xs font-mono-tech text-emerald-300/90 mt-2">
+                ● LIVE EGRESS: Typed metadata sealed with SHA-256 Signal Passport streaming to Supabase Realtime.
+              </p>
+            </div>
+
+            <div class="lg:col-span-4 rounded-2xl bg-[#F4F1EA] border border-[#161513]/12 p-6 sm:p-7 flex flex-col justify-between">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.16em] text-[#A96B43] font-medium mb-4">Verified Real-Time SLAs (README)</p>
+                <div class="space-y-4">
+                  <div class="pb-3 border-b border-[#161513]/10 flex items-baseline justify-between">
+                    <span class="text-xs text-[#5F5951]">Event → Dashboard Render (p95)</span>
+                    <span class="font-mono-tech text-lg font-medium text-[#161513]">1.84 s <span class="text-[10px] text-emerald-700">PASS</span></span>
+                  </div>
+                  <div class="pb-3 border-b border-[#161513]/10 flex items-baseline justify-between">
+                    <span class="text-xs text-[#5F5951]">Breach → Alert Trigger (p95)</span>
+                    <span class="font-mono-tech text-lg font-medium text-[#161513]">1.15 s <span class="text-[10px] text-emerald-700">PASS</span></span>
+                  </div>
+                  <div class="pb-3 border-b border-[#161513]/10 flex items-baseline justify-between">
+                    <span class="text-xs text-[#5F5951]">Collector Offline Detection</span>
+                    <span class="font-mono-tech text-lg font-medium text-[#161513]">30.0 s <span class="text-[10px] text-emerald-700">PASS</span></span>
+                  </div>
+                  <div class="flex items-baseline justify-between">
+                    <span class="text-xs text-[#5F5951]">Outage Recovery &amp; Drain</span>
+                    <span class="font-mono-tech text-sm font-medium text-[#161513]">100% / 0 dup <span class="text-[10px] text-emerald-700">PASS</span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-6 pt-4 border-t border-[#161513]/10 text-xs text-[#5F5951]">
+                Stack: Node.js, SQLite WAL, React, Vite, Tailwind, Three.js, Supabase (Postgres + RLS + Realtime).
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-[#161513]/12 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-4 flex items-baseline gap-4">
+              <span class="font-mono-tech text-xs text-[#A96B43]">04</span>
+              <div>
+                <h4 class="text-lg font-medium text-[#161513]">VeilOps — Zero-Trust AIOps</h4>
+                <p class="text-xs text-[#5F5951]">Local-First Telemetry · SHA-256 · Supabase Realtime</p>
+              </div>
+            </div>
+            <div class="md:col-span-3 text-xs text-[#5F5951]">
+              <span class="block text-[#161513] font-medium">CICADA 2026 Hackathon</span>
+              <span>Two-Tier Privacy-First Observability</span>
+            </div>
+            <div class="md:col-span-5 flex flex-wrap items-center md:justify-end gap-3">
+              <button type="button" class="open-case-btn magnetic-btn px-5 py-2.5 rounded-full bg-[#161513] text-[#FAF8F3] text-xs font-medium hover:bg-[#3A342D]" data-case="veilops">
+                <span>Read Technical Case Study</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+              <a href="https://github.com/awesomeizing/Hackathon" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[#5F5951] hover:text-[#161513] underline underline-offset-4">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- FLAGSHIP 05: APPAREL CLASSIFICATION -->
+      <article class="showcase-strip py-12 md:py-16 bg-[#F4F1EA]" data-category="ai-iot">
+        <div class="max-w-[1440px] mx-auto px-5 md:px-10">
+          <div class="gallery-track">
+            <div class="gallery-slide w-[86vw] sm:w-[460px] h-[360px] sm:h-[390px] rounded-2xl bg-[#FAF8F3] border border-[#161513]/12 p-7 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.16em] text-[#A96B43]">PyTorch CV Benchmark · 451 Held-Out Images</span>
+                <h3 class="font-display text-4xl sm:text-5xl text-[#161513] mt-1 mb-2">APPAREL CLASSIFICATION</h3>
+                <p class="text-xs text-[#5F5951] leading-relaxed">
+                  Tri-class standardized benchmark (Indian, Western, Indo-Western apparel) comparing MobileNetV3-Large, ResNet-50, and ViT-B/16 with Grad-CAM &amp; Attention Rollout explainability. Results below apply specifically to this documented 451-image held-out test set.
+                </p>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="flex items-center justify-between p-2 rounded-lg bg-[#EBD9BE]/60 font-medium text-[#161513]">
+                  <span>ViT-B/16 (Robust Protocol)</span>
+                  <span class="font-mono-tech">86.47% Acc · 86.49% Bal.</span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-lg bg-[#F4F1EA] text-[#4E4942]">
+                  <span>ResNet-50 (Robust Protocol)</span>
+                  <span class="font-mono-tech">85.81% Acc · 85.84% Bal.</span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-lg bg-[#F4F1EA] text-[#4E4942]">
+                  <span>ViT-B/16 (Baseline Aug)</span>
+                  <span class="font-mono-tech">83.59% Acc · 83.61% Bal.</span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-lg bg-[#F4F1EA] text-[#4E4942]">
+                  <span>MobileNetV3-Large (Baseline)</span>
+                  <span class="font-mono-tech">78.71% Acc · 78.72% Bal.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-slide w-[80vw] sm:w-[400px] h-[360px] sm:h-[390px] rounded-2xl img-frame border border-[#161513]/10 cursor-pointer" data-lightbox="https://raw.githubusercontent.com/awesomeizing/Apparel-Classification/main/reports/gradcam_resnet50_indo_western_0001.png" data-caption="Apparel Classification — ResNet-50 Grad-CAM Explainability (Indo-Western Garment)">
+              <img loading="lazy" src="https://raw.githubusercontent.com/awesomeizing/Apparel-Classification/main/reports/gradcam_resnet50_indo_western_0001.png" alt="ResNet-50 Grad-CAM Indo-Western Apparel" class="w-full h-full object-contain bg-[#FAF8F3] p-2" />
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full text-[11px] bg-[#161513]/85 text-[#FAF8F3]">ResNet-50 Grad-CAM</span>
+            </div>
+
+            <div class="gallery-slide w-[80vw] sm:w-[400px] h-[360px] sm:h-[390px] rounded-2xl img-frame border border-[#161513]/10 cursor-pointer" data-lightbox="https://raw.githubusercontent.com/awesomeizing/Apparel-Classification/main/reports/attention_rollout_1045.png" data-caption="Apparel Classification — ViT-B/16 Attention Rollout">
+              <img loading="lazy" src="https://raw.githubusercontent.com/awesomeizing/Apparel-Classification/main/reports/attention_rollout_1045.png" alt="ViT-B/16 Attention Rollout" class="w-full h-full object-contain bg-[#FAF8F3] p-2" />
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full text-[11px] bg-[#161513]/85 text-[#FAF8F3]">ViT Attention Rollout</span>
+            </div>
+
+            <div class="gallery-slide w-[80vw] sm:w-[420px] h-[360px] sm:h-[390px] rounded-2xl img-frame border border-[#161513]/10 cursor-pointer" data-lightbox="https://raw.githubusercontent.com/awesomeizing/Apparel-Classification/main/reports/benchmark_vit_b_16_robust_confusion_matrix.png" data-caption="Apparel Classification — ViT-B/16 Robust Protocol Confusion Matrix (86.47% Accuracy)">
+              <img loading="lazy" src="https://raw.githubusercontent.com/awesomeizing/Apparel-Classification/main/reports/benchmark_vit_b_16_robust_confusion_matrix.png" alt="ViT-B/16 Robust Confusion Matrix" class="w-full h-full object-contain bg-[#FAF8F3] p-2" />
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full text-[11px] bg-[#161513]/85 text-[#FAF8F3]">ViT-B/16 Confusion Matrix</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-[#161513]/12 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-4 flex items-baseline gap-4">
+              <span class="font-mono-tech text-xs text-[#A96B43]">05</span>
+              <div>
+                <h4 class="text-lg font-medium text-[#161513]">Tri-Class Apparel Classification</h4>
+                <p class="text-xs text-[#5F5951]">PyTorch · ResNet-50 · ViT-B/16 · Grad-CAM · Flask</p>
+              </div>
+            </div>
+            <div class="md:col-span-3 text-xs text-[#5F5951]">
+              <span class="block text-[#161513] font-medium">Held-Out Benchmark</span>
+              <span>86.47% Acc · 86.49% Balanced Acc</span>
+            </div>
+            <div class="md:col-span-5 flex flex-wrap items-center md:justify-end gap-3">
+              <button type="button" class="open-case-btn magnetic-btn px-5 py-2.5 rounded-full bg-[#161513] text-[#FAF8F3] text-xs font-medium hover:bg-[#3A342D]" data-case="apparel">
+                <span>Explore Research Showcase</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+              <a href="https://github.com/awesomeizing/Apparel-Classification" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[#5F5951] hover:text-[#161513] underline underline-offset-4">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- FLAGSHIP 06: SMARTBIN+ -->
+      <article class="showcase-strip py-12 md:py-16 bg-[#FAF8F3]" data-category="ai-iot">
+        <div class="max-w-[1440px] mx-auto px-5 md:px-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div class="lg:col-span-7 rounded-2xl bg-[#F4F1EA] border border-[#161513]/12 p-6 sm:p-7 flex flex-col justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.16em] text-[#A96B43]">ESP32 + Ultrasonic → Firebase → React/TS</span>
+                  <h3 class="font-display text-4xl sm:text-5xl text-[#161513] mt-1">SMARTBIN+ 4-BIN TELEMETRY</h3>
+                </div>
+                <button id="smartbin-sim-btn" type="button" class="px-3.5 py-2 rounded-full text-xs font-medium bg-[#161513] text-[#FAF8F3] hover:bg-[#3A342D] cursor-pointer">
+                  Simulate Sensor Pulse
+                </button>
+              </div>
+
+              <div id="smartbin-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></div>
+
+              <div class="rounded-xl bg-[#FAF8F3] border border-[#161513]/10 p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-2 font-mono-tech text-[#161513]">
+                  <span class="w-2 h-2 rounded-full bg-emerald-600 status-pulse"></span>
+                  <span>ESP32 Ultrasonic</span>
+                  <span class="text-[#A96B43]">→</span>
+                  <span>Firebase / Vercel API</span>
+                  <span class="text-[#A96B43]">→</span>
+                  <span>React + TS Dashboard</span>
+                </div>
+                <span id="smartbin-route-alert" class="text-[11px] font-medium text-[#A96B43]">Route Priority: Bin #03 (88%)</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 rounded-2xl bg-[#1E1C19] text-[#FAF8F3] p-6 sm:p-7 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full text-[11px] bg-[#D8C9B5]/15 text-[#D8C9B5] mb-4">Team Lead of 4 · Faculty-Supervised Major Project</span>
+                <p class="text-sm text-[#FAF8F3]/85 leading-relaxed mb-5">
+                  Led a four-member engineering team (Feb 2026 – Present) building a four-bin ultrasonic waste-level monitoring system with ESP32 C/C++ firmware, Firebase persistence, Vercel serverless telemetry endpoints, and a React + TypeScript dashboard, accompanied by a 25-slide technical review.
+                </p>
+              </div>
+              <div class="space-y-3 pt-4 border-t border-white/12">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-white/60">Live Application</span>
+                  <a href="https://smart-bins-alpha.vercel.app" target="_blank" rel="noopener noreferrer" class="text-[#EBD9BE] hover:underline inline-flex items-center gap-1">
+                    <span>smart-bins-alpha.vercel.app</span>
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </a>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-white/60">Hardware Config</span>
+                  <span class="text-[#FAF8F3]">ESP32 + 4× Ultrasonic Sensors</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-[#161513]/12 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-4 flex items-baseline gap-4">
+              <span class="font-mono-tech text-xs text-[#A96B43]">06</span>
+              <div>
+                <h4 class="text-lg font-medium text-[#161513]">SmartBin+ — IoT Waste Management</h4>
+                <p class="text-xs text-[#5F5951]">ESP32 · Firebase · React · TypeScript · Team Lead (4)</p>
+              </div>
+            </div>
+            <div class="md:col-span-3 text-xs text-[#5F5951]">
+              <span class="block text-[#161513] font-medium">Feb 2026 – Present</span>
+              <span>Live Dashboard + 25-Slide Review</span>
+            </div>
+            <div class="md:col-span-5 flex flex-wrap items-center md:justify-end gap-3">
+              <button type="button" class="open-case-btn magnetic-btn px-5 py-2.5 rounded-full bg-[#161513] text-[#FAF8F3] text-xs font-medium hover:bg-[#3A342D]" data-case="smartbin">
+                <span>View System Breakdown</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+              <a href="https://smart-bins-alpha.vercel.app" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[#A96B43] hover:text-[#161513] underline underline-offset-4">Live App</a>
+              <a href="https://github.com/awesomeizing/SmartBin" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[#5F5951] hover:text-[#161513] underline underline-offset-4">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- EXPERIMENTAL & BRAND DESIGN ARCHIVES -->
+    <section id="experiments" class="py-20 md:py-28 px-5 md:px-10 bg-[#FAF8F3] border-t border-[#161513]/10">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-[#A96B43] font-medium mb-2">03 / Archives &amp; Labs</p>
+            <h2 class="font-display text-5xl sm:text-6xl text-[#161513]">EXPERIMENTS &amp; BRAND WORK</h2>
+          </div>
+          <p class="text-xs text-[#5F5951] max-w-md">
+            Curated secondary experiments and visual design commissions. Unfinished prototypes and non-portfolio experiments are intentionally omitted. Click any row to inspect visuals and honest scope notes.
+          </p>
+        </div>
+
+        <div class="border-t border-[#161513]/18">
+          <div class="archive-row py-5 px-2 sm:px-4 cursor-pointer" data-archive="emocraft">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+              <div class="md:col-span-1 font-mono-tech text-xs text-[#5F5951]">01</div>
+              <div class="md:col-span-3 font-medium text-[#161513]">EmoCraft <span class="text-xs font-normal text-[#5F5951] ml-1">Facial Emotion AI</span></div>
+              <div class="md:col-span-3 text-xs text-[#5F5951]">OpenCV YuNet · FER2013 CNN · ONNX HSEmotion</div>
+              <div class="md:col-span-3 text-xs text-[#4E4942]">60.5% FER2013 acc (diagnostic) · Streamlit</div>
+              <div class="md:col-span-2 flex items-center md:justify-end gap-3 text-xs">
+                <span class="px-2.5 py-1 rounded-full bg-[#EBD9BE] text-[#161513] font-medium">Inspect plots</span>
+              </div>
+            </div>
+            <div id="archive-detail-emocraft" class="hidden mt-5 pt-5 border-t border-[#161513]/10">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-5 text-sm text-[#4E4942] space-y-2.5">
+                  <p>Modular Python + Streamlit facial emotion recognition app supporting Image &amp; Video inference via OpenCV YuNet face detection and a validation-calibrated FER2013 CNN + HSEmotion ONNX ensemble.</p>
+                  <p class="text-xs bg-[#F4F1EA] p-3 rounded-xl border border-[#161513]/10">
+                    <strong class="text-[#161513]">Methodological Disclosure:</strong> Achieved 60.5% accuracy / 54.5% macro-F1 on the FER2013 test split (diagnostic figure, as test split was consulted during comparisons) and 78.8% on a 2-actor RAVDESS pilot (52 actor-06 clips; small-sample caveat).
+                  </p>
+                  <a href="https://github.com/awesomeizing/EmoCraft" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#161513] underline underline-offset-4 pt-1">
+                    <span>View EmoCraft on GitHub</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  </a>
+                </div>
+                <div class="lg:col-span-7 grid grid-cols-2 gap-3">
+                  <div class="rounded-xl img-frame border border-[#161513]/10 bg-white p-2 cursor-pointer" data-lightbox="https://raw.githubusercontent.com/awesomeizing/EmoCraft/main/outputs/image_confusion_matrix.png" data-caption="EmoCraft — FER2013 Image Confusion Matrix">
+                    <img loading="lazy" src="https://raw.githubusercontent.com/awesomeizing/EmoCraft/main/outputs/image_confusion_matrix.png" alt="EmoCraft Image Confusion Matrix" class="w-full h-40 object-contain" />
+                  </div>
+                  <div class="rounded-xl img-frame border border-[#161513]/10 bg-white p-2 cursor-pointer" data-lightbox="https://raw.githubusercontent.com/awesomeizing/EmoCraft/main/outputs/image_training_curves.png" data-caption="EmoCraft — FER2013 Training Curves">
+                    <img loading="lazy" src="https://raw.githubusercontent.com/awesomeizing/EmoCraft/main/outputs/image_training_curves.png" alt="EmoCraft Image Training Curves" class="w-full h-40 object-contain" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="archive-row py-5 px-2 sm:px-4 cursor-pointer" data-archive="monkbee">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+              <div class="md:col-span-1 font-mono-tech text-xs text-[#5F5951]">02</div>
+              <div class="md:col-span-3 font-medium text-[#161513]">Monk Bee <span class="text-xs font-normal text-[#5F5951] ml-1">Brand Poster Task</span></div>
+              <div class="md:col-span-3 text-xs text-[#5F5951]">Canva · Visual Direction · Social Launch</div>
+              <div class="md:col-span-3 text-xs text-[#4E4942]">28-day CBT workbook launch concepts</div>
+              <div class="md:col-span-2 flex items-center md:justify-end gap-3 text-xs">
+                <span class="px-2.5 py-1 rounded-full bg-[#EBD9BE] text-[#161513] font-medium">View posters</span>
+              </div>
+            </div>
+            <div id="archive-detail-monkbee" class="hidden mt-5 pt-5 border-t border-[#161513]/10">
+              <p class="text-sm text-[#4E4942] mb-4 max-w-2xl">
+                Designed Instagram launch poster concepts for Monk Bee's 28-day CBT workbook: pairing a typographic concept ("Pause. Notice. Reframe.") with a photo-led concept grounded in clear headline hierarchy and CTA clarity.
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="rounded-xl img-frame border border-[#161513]/10 cursor-pointer" data-lightbox="assets/monkbee-1.webp" data-caption="Monk Bee — Instagram Poster Concept 1">
+                  <img loading="lazy" src="assets/monkbee-1.webp" alt="Monk Bee Poster 1" class="w-full h-48 object-cover" />
+                </div>
+                <div class="rounded-xl img-frame border border-[#161513]/10 cursor-pointer" data-lightbox="assets/monkbee-2.webp" data-caption="Monk Bee — Instagram Poster Concept 2">
+                  <img loading="lazy" src="assets/monkbee-2.webp" alt="Monk Bee Poster 2" class="w-full h-48 object-cover" />
+                </div>
+                <div class="rounded-xl img-frame border border-[#161513]/10 cursor-pointer" data-lightbox="assets/monkbee-3.webp" data-caption="Monk Bee — Instagram Poster Concept 3">
+                  <img loading="lazy" src="assets/monkbee-3.webp" alt="Monk Bee Poster 3" class="w-full h-48 object-cover" />
+                </div>
+                <div class="rounded-xl img-frame border border-[#161513]/10 cursor-pointer" data-lightbox="assets/monkbee-4.webp" data-caption="Monk Bee — Instagram Poster Concept 4">
+                  <img loading="lazy" src="assets/monkbee-4.webp" alt="Monk Bee Poster 4" class="w-full h-48 object-cover" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="archive-row py-5 px-2 sm:px-4 cursor-pointer" data-archive="textscan">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+              <div class="md:col-span-1 font-mono-tech text-xs text-[#5F5951]">03</div>
+              <div class="md:col-span-3 font-medium text-[#161513]">TextScan <span class="text-xs font-normal text-[#5F5951] ml-1">Linguistic Heuristic UI</span></div>
+              <div class="md:col-span-3 text-xs text-[#5F5951]">Vanilla JavaScript · HTML · CSS</div>
+              <div class="md:col-span-3 text-xs text-[#4E4942]">Rule-based token scorer (non-ML prototype)</div>
+              <div class="md:col-span-2 flex items-center md:justify-end gap-3 text-xs">
+                <span class="px-2.5 py-1 rounded-full bg-[#EFE7DA] text-[#161513]">Details</span>
+              </div>
+            </div>
+            <div id="archive-detail-textscan" class="hidden mt-4 pt-4 border-t border-[#161513]/10 flex flex-wrap items-center justify-between gap-4 text-sm text-[#4E4942]">
+              <p class="max-w-2xl">
+                A client-side browser prototype that scores text using heuristic AI-signal (+2) and human-signal (+3) token dictionaries alongside sentence-length patterns (clamped 52%–97%). Built strictly as a lightweight linguistic heuristic interface — not a trained machine-learning model.
+              </p>
+              <div class="flex items-center gap-4 text-xs font-medium">
+                <a href="https://detect-human-vs-machine.vercel.app" target="_blank" rel="noopener noreferrer" class="text-[#A96B43] underline underline-offset-4">Vercel Demo</a>
+                <a href="https://github.com/awesomeizing/Detect-human-vs-machine" target="_blank" rel="noopener noreferrer" class="text-[#161513] underline underline-offset-4">GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="archive-row py-5 px-2 sm:px-4 cursor-pointer" data-archive="ytshorts">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+              <div class="md:col-span-1 font-mono-tech text-xs text-[#5F5951]">04</div>
+              <div class="md:col-span-3 font-medium text-[#161513]">YouTube Shorts Scheduler <span class="text-xs font-normal text-[#5F5951] ml-1">KLAY Related Work</span></div>
+              <div class="md:col-span-3 text-xs text-[#5F5951]">Python · YouTube Data API v3 · SQLite</div>
+              <div class="md:col-span-3 text-xs text-[#4E4942]">Staggered 3h batch uploader &amp; dry-run CLI</div>
+              <div class="md:col-span-2 flex items-center md:justify-end gap-3 text-xs">
+                <span class="px-2.5 py-1 rounded-full bg-[#EFE7DA] text-[#161513]">Details</span>
+              </div>
+            </div>
+            <div id="archive-detail-ytshorts" class="hidden mt-4 pt-4 border-t border-[#161513]/10 flex flex-wrap items-center justify-between gap-4 text-sm text-[#4E4942]">
+              <p class="max-w-2xl">
+                Content-operations automation companion to KLAY: ingests batch video queues with CSV metadata, publishes the lead Short immediately, and schedules subsequent uploads 3 hours apart while persisting upload history and resumable retries in SQLite.
+              </p>
+              <a href="https://github.com/awesomeizing/Youtube-Shorts" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[#161513] underline underline-offset-4">GitHub Repository</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITORIAL JOURNEY & VERIFIED SKILLS MATRIX -->
+    <section id="journey" class="py-20 md:py-28 px-5 md:px-10 bg-[#F4F1EA] border-t border-[#161513]/10">
+      <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14">
+        <div class="lg:col-span-6 reveal-up">
+          <p class="text-xs uppercase tracking-[0.18em] text-[#A96B43] font-medium mb-2">04 / Journey &amp; Leadership</p>
+          <h2 class="font-display text-5xl sm:text-6xl text-[#161513] mb-10">MILESTONES</h2>
+
+          <ol class="relative border-l border-[#161513]/18 space-y-8 pl-7">
+            <li class="relative">
+              <span class="absolute -left-[33px] top-1.5 w-3 h-3 rounded-full bg-[#A96B43] ring-4 ring-[#F4F1EA]"></span>
+              <span class="font-mono-tech text-[11px] text-[#A96B43]">NOV 2026</span>
+              <h3 class="text-lg font-medium text-[#161513] mt-0.5">AeroRun Campaign &amp; Comet SEO Audit</h3>
+              <p class="text-sm text-[#5F5951] mt-1 leading-relaxed">
+                Built a 3-part integrated marketing campaign (32-page strategy report, 50 Instagram creatives, 3-scenario Meta Ads model) and an independent Python + Lighthouse SEO audit of wearcomet.com.
+              </p>
+            </li>
+            <li class="relative">
+              <span class="absolute -left-[33px] top-1.5 w-3 h-3 rounded-full bg-[#161513] ring-4 ring-[#F4F1EA]"></span>
+              <span class="font-mono-tech text-[11px] text-[#5F5951]">2026</span>
+              <h3 class="text-lg font-medium text-[#161513] mt-0.5">CICADA 2026 Hackathon — VeilOps</h3>
+              <p class="text-sm text-[#5F5951] mt-1 leading-relaxed">
+                Architected a zero-trust, local-first AIOps observability pipeline with SHA-256 Signal Passports, SQLite WAL outage recovery, and sub-2s real-time dashboard rendering.
+              </p>
+            </li>
+            <li class="relative">
+              <span class="absolute -left-[33px] top-1.5 w-3 h-3 rounded-full bg-[#161513] ring-4 ring-[#F4F1EA]"></span>
+              <span class="font-mono-tech text-[11px] text-[#5F5951]">JUL 2026 – PRESENT</span>
+              <h3 class="text-lg font-medium text-[#161513] mt-0.5">KLAY — Short-Form Video Studio &amp; Brand System</h3>
+              <p class="text-sm text-[#5F5951] mt-1 leading-relaxed">
+                Designed the brand identity system and built a local-first Electron + React + FFmpeg + Faster-Whisper desktop creator studio.
+              </p>
+            </li>
+            <li class="relative">
+              <span class="absolute -left-[33px] top-1.5 w-3 h-3 rounded-full bg-[#161513] ring-4 ring-[#F4F1EA]"></span>
+              <span class="font-mono-tech text-[11px] text-[#5F5951]">FEB 2026 – PRESENT</span>
+              <h3 class="text-lg font-medium text-[#161513] mt-0.5">Team Lead of 4 — SmartBin+ Major Project</h3>
+              <p class="text-sm text-[#5F5951] mt-1 leading-relaxed">
+                Led a 4-member faculty-supervised team building an ESP32 ultrasonic waste-monitoring platform with Firebase and React/TypeScript, delivering a 25-slide technical review.
+              </p>
+            </li>
+            <li class="relative">
+              <span class="absolute -left-[33px] top-1.5 w-3 h-3 rounded-full bg-[#D8C9B5] border border-[#161513]/40 ring-4 ring-[#F4F1EA]"></span>
+              <span class="font-mono-tech text-[11px] text-[#5F5951]">COLLEGE LEADERSHIP · EXPECTED AUG 2027</span>
+              <h3 class="text-lg font-medium text-[#161513] mt-0.5">B.E. Computer Science &amp; Fashion Team Lead</h3>
+              <p class="text-sm text-[#5F5951] mt-1 leading-relaxed">
+                Global Academy of Technology, Bengaluru (VTU). Directed creative choreography and visual cohesion as College Fashion Team Lead, finishing in 2nd place.
+              </p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="lg:col-span-6 reveal-up">
+          <p class="text-xs uppercase tracking-[0.18em] text-[#A96B43] font-medium mb-2">05 / Capabilities</p>
+          <h2 class="font-display text-5xl sm:text-6xl text-[#161513] mb-10">VERIFIED STACK</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="rounded-2xl bg-[#FAF8F3] border border-[#161513]/10 p-6">
+              <h3 class="text-xs uppercase tracking-[0.16em] text-[#A96B43] font-semibold mb-4">Marketing</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Campaign Strategy</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Social Media Planning</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Meta Ads Planning</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">SEO Audits</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Content Strategy</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Copywriting</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Audience Personas</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Funnel Analysis</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-[#FAF8F3] border border-[#161513]/10 p-6">
+              <h3 class="text-xs uppercase tracking-[0.16em] text-[#A96B43] font-semibold mb-4">Creative</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Canva</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Creative Direction</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Visual Communication</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Brand Identity</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Campaign Design</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-[#FAF8F3] border border-[#161513]/10 p-6">
+              <h3 class="text-xs uppercase tracking-[0.16em] text-[#161513] font-semibold mb-4">Development</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Python</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">JavaScript</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">TypeScript</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">React</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Node.js</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Electron</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">HTML &amp; CSS</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Firebase</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Supabase</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">FFmpeg</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Git &amp; GitHub</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-[#FAF8F3] border border-[#161513]/10 p-6">
+              <h3 class="text-xs uppercase tracking-[0.16em] text-[#161513] font-semibold mb-4">AI / Machine Learning</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">PyTorch</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Keras</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Computer Vision</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">CNNs</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Vision Transformers</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">OpenCV</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Model Evaluation</span>
+                <span class="px-3 py-1 rounded-full text-xs bg-[#F4F1EA] border border-[#161513]/10">Grad-CAM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT EXPERIENCE -->
+    <section id="contact" class="min-h-[82vh] flex flex-col justify-between py-20 md:py-28 px-5 md:px-10 bg-[#FAF8F3] border-t border-[#161513]/10">
+      <div class="max-w-[1440px] w-full mx-auto flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-[#5F5951]">
+        <span>06 / Contact</span>
+        <span>Bengaluru, Karnataka, India</span>
+      </div>
+
+      <div class="max-w-[1440px] w-full mx-auto text-center py-14 md:py-20 reveal-up">
+        <h2 class="font-display text-[clamp(3.1rem,9.5vw,8.6rem)] text-[#161513] leading-[0.88] max-w-5xl mx-auto">
+          LET'S CREATE SOMETHING WORTH REMEMBERING.
+        </h2>
+        <p class="text-base sm:text-lg text-[#5F5951] max-w-xl mx-auto mt-6 leading-relaxed">
+          Whether it's a creative opportunity, a product idea or an interesting collaboration, I'd love to hear about it.
         </p>
 
-        <nav class="hero__links" aria-label="Contact links">
-          <a href="mailto:awesomeizing@gmail.com" class="btn btn--primary">Email me</a>
-          <a href="https://www.linkedin.com/in/sukesh-%C3%B8-919b52320/" class="btn btn--outline" target="_blank"
-            rel="noopener">LinkedIn</a>
-          <a href="https://github.com/awesomeizing" class="btn btn--outline" target="_blank" rel="noopener">GitHub</a>
-        </nav>
-      </div>
-
-      <!-- Creative strip: AeroRun posts -->
-      <div class="hero__strip" aria-label="AeroRun creative preview" role="img">
-        <div class="strip__inner">
-          <img src="assets/p02-post-p01.webp" alt="AeroRun Instagram post — style content" width="300" height="375"
-            class="strip__img strip__img--mid">
-          <img src="assets/p02-post-p03.webp" alt="AeroRun Instagram post — lifestyle" width="300" height="375"
-            class="strip__img strip__img--high">
-          <img src="assets/p02-post-p05.webp" alt="AeroRun Instagram post — product feature" width="300" height="375"
-            class="strip__img strip__img--mid">
-          <img src="assets/p02-post-p08.webp" alt="AeroRun Instagram post — community" width="300" height="375"
-            class="strip__img strip__img--low">
-          <img src="assets/p02-post-p09.webp" alt="AeroRun Instagram post — offer" width="300" height="375"
-            class="strip__img strip__img--mid">
-          <img src="assets/p02-post-p12.webp" alt="AeroRun Instagram post — final campaign" width="300" height="375"
-            class="strip__img strip__img--high">
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-3.5">
+          <a href="mailto:awesomeizing@gmail.com?subject=Portfolio%20Inquiry%20%E2%80%94%20Sukesh" class="magnetic-btn px-7 py-4 rounded-full bg-[#161513] text-[#FAF8F3] text-sm font-medium hover:bg-[#3A342D]">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span>awesomeizing@gmail.com</span>
+          </a>
+          <button id="copy-email-btn" type="button" class="magnetic-btn px-6 py-4 rounded-full border border-[#161513]/20 bg-[#F4F1EA] text-[#161513] text-sm font-medium hover:bg-[#EBD9BE]/60">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Copy Email</span>
+          </button>
+          <a href="https://www.linkedin.com/in/sukesh-%C3%B8-919b52320/" target="_blank" rel="noopener noreferrer" class="magnetic-btn px-6 py-4 rounded-full border border-[#161513]/20 bg-transparent text-[#161513] text-sm font-medium hover:bg-[#F4F1EA]">
+            <span>LinkedIn</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+          <a href="https://github.com/awesomeizing" target="_blank" rel="noopener noreferrer" class="magnetic-btn px-6 py-4 rounded-full border border-[#161513]/20 bg-transparent text-[#161513] text-sm font-medium hover:bg-[#F4F1EA]">
+            <span>GitHub</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
         </div>
       </div>
-    </section>
 
-    <!-- ===== AERORUN CASE STUDIES ===== -->
-    <section id="work" class="section" aria-labelledby="work-heading">
-      <div class="section__inner">
-        <div class="section__label">Concept work</div>
-        <h2 id="work-heading" class="section__heading">AeroRun campaign case studies</h2>
-        <p class="section__intro">AeroRun is a fictional ₹5,999 style-led sneaker for 18–25-year-olds in India\u2019s
-          metros. Three case studies cover the full campaign journey from strategy to paid ads.</p>
-        <p class="disclosure disclosure--fictional">Concept work for a fictional brand. All results are simulated.</p>
-
-        <!-- Case study A: Launch Strategy -->
-        <article class="casestudy" id="casestudy-a" aria-labelledby="cs-a-heading">
-          <div class="casestudy__header">
-            <div class="casestudy__meta">
-              <span class="tag">Strategy</span>
-              <span class="tag">Nov 2026</span>
-            </div>
-            <h3 id="cs-a-heading" class="casestudy__title">A — Launch strategy</h3>
-            <p class="casestudy__summary">A 32-page strategy report and 12-slide executive deck for a ₹1,00,000
-              Instagram and Facebook launch. Covers three personas, a customer journey map, competitor and price
-              analysis, positioning, funnel and budget.</p>
-          </div>
-
-          <div class="casestudy__gallery" data-lightbox-group="cs-a">
-            <button class="gallery__item" data-src="assets/p01-positioning-map.webp"
-              data-alt="AeroRun positioning map comparing style vs. price across competitors"
-              aria-label="View positioning map">
-              <img src="assets/p01-positioning-map.webp" alt="AeroRun positioning map" width="400" height="225"
-                loading="lazy">
-              <span class="gallery__caption">Positioning map</span>
-            </button>
-            <button class="gallery__item" data-src="assets/p01-funnel.webp"
-              data-alt="AeroRun marketing funnel from awareness to purchase" aria-label="View funnel diagram">
-              <img src="assets/p01-funnel.webp" alt="AeroRun marketing funnel" width="400" height="225" loading="lazy">
-              <span class="gallery__caption">Marketing funnel</span>
-            </button>
-            <button class="gallery__item" data-src="assets/p01-journey-map.webp"
-              data-alt="AeroRun customer journey map across touchpoints" aria-label="View journey map">
-              <img src="assets/p01-journey-map.webp" alt="Customer journey map" width="400" height="225" loading="lazy">
-              <span class="gallery__caption">Customer journey map</span>
-            </button>
-            <button class="gallery__item gallery__item--see-all" data-lightbox-extra="cs-a-extra"
-              aria-label="See all strategy images">
-              <span class="see-all__label">See all<br>images</span>
-            </button>
-          </div>
-
-          <!-- Hidden extra images for lightbox -->
-          <div class="lightbox-extras" id="cs-a-extra" hidden>
-            <button class="gallery__item" data-src="assets/p01-persona-aarav.webp"
-              data-alt="AeroRun persona: Aarav, 22, Delhi — style-first sneaker buyer" aria-label="View persona Aarav">
-              <img src="assets/p01-persona-aarav.webp" alt="Persona: Aarav" width="300" height="375" loading="lazy">
-            </button>
-            <button class="gallery__item" data-src="assets/p01-persona-meera.webp"
-              data-alt="AeroRun persona: Meera, 20, Mumbai — fashion-conscious college student"
-              aria-label="View persona Meera">
-              <img src="assets/p01-persona-meera.webp" alt="Persona: Meera" width="300" height="375" loading="lazy">
-            </button>
-            <button class="gallery__item" data-src="assets/p01-persona-kabir.webp"
-              data-alt="AeroRun persona: Kabir, 24, Bengaluru — comfort-first everyday wearer"
-              aria-label="View persona Kabir">
-              <img src="assets/p01-persona-kabir.webp" alt="Persona: Kabir" width="300" height="375" loading="lazy">
-            </button>
-            <button class="gallery__item" data-src="assets/p01-price-ladder.webp"
-              data-alt="AeroRun price ladder positioning AeroRun against competitors" aria-label="View price ladder">
-              <img src="assets/p01-price-ladder.webp" alt="Price ladder" width="400" height="225" loading="lazy">
-            </button>
-            <button class="gallery__item" data-src="assets/p01-budget.webp"
-              data-alt="AeroRun campaign budget breakdown across channels" aria-label="View budget breakdown">
-              <img src="assets/p01-budget.webp" alt="Budget breakdown" width="400" height="225" loading="lazy">
-            </button>
-          </div>
-
-          <div class="casestudy__links">
-            <a href="https://github.com/awesomeizing/AeroRun" class="btn btn--outline btn--sm" target="_blank"
-              rel="noopener">GitHub repo</a>
-            <a href="https://github.com/awesomeizing/AeroRun/blob/main/AeroRun-Strategy-Report.pdf"
-              class="btn btn--outline btn--sm" target="_blank" rel="noopener">Strategy report (PDF)</a>
-          </div>
-        </article>
-
-        <!-- Case study B: Social Campaign -->
-        <article class="casestudy" id="casestudy-b" aria-labelledby="cs-b-heading">
-          <div class="casestudy__header">
-            <div class="casestudy__meta">
-              <span class="tag">Social media</span>
-              <span class="tag">Nov 2026</span>
-            </div>
-            <h3 id="cs-b-heading" class="casestudy__title">B — 30-day social campaign</h3>
-            <p class="casestudy__summary">Campaign window: 11 Jan – 9 Feb 2027, Instagram and Facebook. 50 designed
-              creatives across four content pillars — Style (40%), Proof (25%), Community (25%), Offer (10%) — with a
-              creator budget of ₹25,000. Deliverables include a 17-slide deck, 35-page strategy document, 8 Reel scripts
-              and 28 captions.</p>
-          </div>
-
-          <!-- Posts row (hero strip repeated here) -->
-          <div class="casestudy__gallery casestudy__gallery--posts" data-lightbox-group="cs-b-posts">
-            <button class="gallery__item" data-src="assets/p02-post-p01.webp" data-alt="AeroRun Instagram post P01"
-              aria-label="View post P01">
-              <img src="assets/p02-post-p01.webp" alt="AeroRun Instagram post — style" width="300" height="375"
-                loading="lazy">
-            </button>
-            <button class="gallery__item" data-src="assets/p02-post-p03.webp" data-alt="AeroRun Instagram post P03"
-              aria-label="View post P03">
-              <img src="assets/p02-post-p03.webp" alt="AeroRun Instagram post — lifestyle" width="300" height="375"
-                loading="lazy">
-            </button>
-            <button class="gallery__item" data-src="assets/p02-post-p05.webp" data-alt="AeroRun Instagram post P05"
-              aria-label="View post P05">
-              <img src="assets/p02-post-p05.webp" alt="AeroRun Instagram post — product" width="300" height="375"
-                loading="lazy">
-            </button>
-            <button class="gallery__item" data-src="assets/p02-post-p08.webp" data-alt="AeroRun Instagram post P08"
-              aria-label="View post P08">
-              <img src="assets/p02-post-p08.webp" alt="AeroRun Instagram post — community" width="300" height="375"
-                loading="lazy">
-            </button>
-            <button class="gallery__item" data-src="assets/p02-post-p09.webp" data-alt="AeroRun Instagram post P09"
-              aria-label="View post P09">
-              <img src="assets/p02-post-p09.webp" alt="AeroRun Instagram post — offer" width="300" height="375"
-                loading="lazy">
-            </button>
-            <button class="gallery__item" data-src="assets/p02-post-p12.webp" data-alt="AeroRun Instagram post P12"
-              aria-label="View post P12">
-              <img src="assets/p02-post-p12.webp" alt="AeroRun Instagram post — closing" width="300" height="375"
-                loading="lazy">
-            </button>
-          </div>
-
-          <!-- Carousel set (horizontally scrollable) -->
-          <div class="b-creatives">
-            <div class="b-creatives__col">
-              <h4 class="b-creatives__label">Carousel</h4>
-              <div class="scroll-row" role="list" aria-label="AeroRun carousel slides C01">
-                <button class="gallery__item scroll-row__item" data-src="assets/p02-carousel-c01-1.webp"
-                  data-alt="Carousel slide 1 of 5" role="listitem" aria-label="Carousel slide 1">
-                  <img src="assets/p02-carousel-c01-1.webp" alt="Carousel slide 1" width="240" height="300"
-                    loading="lazy">
-                </button>
-                <button class="gallery__item scroll-row__item" data-src="assets/p02-carousel-c01-2.webp"
-                  data-alt="Carousel slide 2 of 5" role="listitem" aria-label="Carousel slide 2">
-                  <img src="assets/p02-carousel-c01-2.webp" alt="Carousel slide 2" width="240" height="300"
-                    loading="lazy">
-                </button>
-                <button class="gallery__item scroll-row__item" data-src="assets/p02-carousel-c01-3.webp"
-                  data-alt="Carousel slide 3 of 5" role="listitem" aria-label="Carousel slide 3">
-                  <img src="assets/p02-carousel-c01-3.webp" alt="Carousel slide 3" width="240" height="300"
-                    loading="lazy">
-                </button>
-                <button class="gallery__item scroll-row__item" data-src="assets/p02-carousel-c01-4.webp"
-                  data-alt="Carousel slide 4 of 5" role="listitem" aria-label="Carousel slide 4">
-                  <img src="assets/p02-carousel-c01-4.webp" alt="Carousel slide 4" width="240" height="300"
-                    loading="lazy">
-                </button>
-                <button class="gallery__item scroll-row__item" data-src="assets/p02-carousel-c01-5.webp"
-                  data-alt="Carousel slide 5 of 5" role="listitem" aria-label="Carousel slide 5">
-                  <img src="assets/p02-carousel-c01-5.webp" alt="Carousel slide 5" width="240" height="300"
-                    loading="lazy">
-                </button>
-              </div>
-            </div>
-
-            <div class="b-creatives__col">
-              <h4 class="b-creatives__label">Stories</h4>
-              <div class="scroll-row" role="list" aria-label="AeroRun Story frames">
-                <button class="gallery__item scroll-row__item" data-src="assets/p02-story-s01-1.webp"
-                  data-alt="AeroRun Story frame S01" role="listitem" aria-label="Story S01">
-                  <img src="assets/p02-story-s01-1.webp" alt="Story frame S01" width="135" height="240" loading="lazy">
-                </button>
-                <button class="gallery__item scroll-row__item" data-src="assets/p02-story-s02-1.webp"
-                  data-alt="AeroRun Story frame S02" role="listitem" aria-label="Story S02">
-                  <img src="assets/p02-story-s02-1.webp" alt="Story frame S02" width="135" height="240" loading="lazy">
-                </button>
-                <button class="gallery__item scroll-row__item" data-src="assets/p02-story-s03-2.webp"
-                  data-alt="AeroRun Story frame S03" role="listitem" aria-label="Story S03">
-                  <img src="assets/p02-story-s03-2.webp" alt="Story frame S03" width="135" height="240" loading="lazy">
-                </button>
-                <button class="gallery__item scroll-row__item" data-src="assets/p02-story-s05-1.webp"
-                  data-alt="AeroRun Story frame S05" role="listitem" aria-label="Story S05">
-                  <img src="assets/p02-story-s05-1.webp" alt="Story frame S05" width="135" height="240" loading="lazy">
-                </button>
-              </div>
-            </div>
-
-            <div class="b-creatives__col">
-              <h4 class="b-creatives__label">Reel covers</h4>
-              <div class="scroll-row" role="list" aria-label="AeroRun Reel covers">
-                <button class="gallery__item scroll-row__item" data-src="assets/p02-reel-r01-cover.webp"
-                  data-alt="AeroRun Reel cover R01" role="listitem" aria-label="Reel cover R01">
-                  <img src="assets/p02-reel-r01-cover.webp" alt="Reel cover R01" width="135" height="240"
-                    loading="lazy">
-                </button>
-                <button class="gallery__item scroll-row__item" data-src="assets/p02-reel-r02-cover.webp"
-                  data-alt="AeroRun Reel cover R02" role="listitem" aria-label="Reel cover R02">
-                  <img src="assets/p02-reel-r02-cover.webp" alt="Reel cover R02" width="135" height="240"
-                    loading="lazy">
-                </button>
-                <button class="gallery__item scroll-row__item" data-src="assets/p02-reel-r03-cover.webp"
-                  data-alt="AeroRun Reel cover R03" role="listitem" aria-label="Reel cover R03">
-                  <img src="assets/p02-reel-r03-cover.webp" alt="Reel cover R03" width="135" height="240"
-                    loading="lazy">
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="casestudy__links">
-            <a href="https://github.com/awesomeizing/AeroRun-Social" class="btn btn--outline btn--sm" target="_blank"
-              rel="noopener">GitHub repo</a>
-          </div>
-        </article>
-
-        <!-- Case study C: Meta Ads -->
-        <article class="casestudy" id="casestudy-c" aria-labelledby="cs-c-heading">
-          <div class="casestudy__header">
-            <div class="casestudy__meta">
-              <span class="tag">Performance marketing</span>
-              <span class="tag">Nov 2026</span>
-            </div>
-            <h3 id="cs-c-heading" class="casestudy__title">C — Meta Ads performance simulation</h3>
-            <p class="casestudy__summary">A ₹1,00,000 30-day Meta Ads plan with an editable Excel model — three
-              scenarios (conservative, expected, optimistic), audience and funnel analysis, and a budget optimiser.
-              Includes 23-page case study, 6 ad mockups across three concepts, and a landing-page wireframe. All numbers
-              below are simulated targets.</p>
-          </div>
-
-          <!-- Simulated stats -->
-          <div class="stats-row">
-            <div class="stat">
-              <span class="stat__value">₹1,695</span>
-              <span class="stat__label">Simulated CPA (expected case)</span>
-            </div>
-            <div class="stat">
-              <span class="stat__value">₹1,738</span>
-              <span class="stat__label">Break-even CPA</span>
-            </div>
-            <div class="stat">
-              <span class="stat__value">3.54×</span>
-              <span class="stat__label">Simulated ROAS</span>
-            </div>
-            <div class="stat">
-              <span class="stat__value">59</span>
-              <span class="stat__label">Simulated sales</span>
-            </div>
-          </div>
-          <p class="stats-note"><em>All figures are simulated. The model shows the campaign roughly breaks even at the
-              expected case. Key finding: the landing page is the biggest leak at a 4.5% add-to-cart rate.</em></p>
-
-          <!-- Wide ads-overview image (scrollable on mobile) -->
-          <div class="wide-scroll">
-            <button class="gallery__item wide-scroll__btn" data-src="assets/p03-ads-overview.webp"
-              data-alt="Overview of all six AeroRun ad mockups across three creative concepts"
-              aria-label="View all ad mockups">
-              <img src="assets/p03-ads-overview.webp" alt="All six AeroRun ad mockups" width="1600" height="600"
-                loading="lazy">
-            </button>
-          </div>
-
-          <div class="casestudy__gallery" data-lightbox-group="cs-c">
-            <button class="gallery__item" data-src="assets/p03-campaign-structure.webp"
-              data-alt="AeroRun Meta Ads campaign structure diagram" aria-label="View campaign structure">
-              <img src="assets/p03-campaign-structure.webp" alt="Campaign structure" width="400" height="225"
-                loading="lazy">
-              <span class="gallery__caption">Campaign structure</span>
-            </button>
-            <button class="gallery__item" data-src="assets/p03-landing-page-wireframe.webp"
-              data-alt="Landing page wireframe showing the funnel leak point" aria-label="View landing page wireframe">
-              <img src="assets/p03-landing-page-wireframe.webp" alt="Landing page wireframe" width="400" height="225"
-                loading="lazy">
-              <span class="gallery__caption">Landing page wireframe</span>
-            </button>
-            <button class="gallery__item" data-src="assets/p03-ad-1A.webp"
-              data-alt="Ad mockup 1A — Featherweight concept" aria-label="View ad mockup 1A">
-              <img src="assets/p03-ad-1A.webp" alt="Ad mockup — Featherweight concept" width="300" height="375"
-                loading="lazy">
-              <span class="gallery__caption">Ad — Featherweight</span>
-            </button>
-            <button class="gallery__item" data-src="assets/p03-ad-2A.webp"
-              data-alt="Ad mockup 2A — Street Proof concept" aria-label="View ad mockup 2A">
-              <img src="assets/p03-ad-2A.webp" alt="Ad mockup — Street Proof concept" width="300" height="375"
-                loading="lazy">
-              <span class="gallery__caption">Ad — Street Proof</span>
-            </button>
-            <button class="gallery__item" data-src="assets/p03-ad-3A.webp" data-alt="Ad mockup 3A — Smart Pick concept"
-              aria-label="View ad mockup 3A">
-              <img src="assets/p03-ad-3A.webp" alt="Ad mockup — Smart Pick concept" width="300" height="375"
-                loading="lazy">
-              <span class="gallery__caption">Ad — Smart Pick</span>
-            </button>
-          </div>
-
-          <div class="casestudy__links">
-            <a href="https://github.com/awesomeizing/AeroRun-Meta-Ads" class="btn btn--outline btn--sm" target="_blank"
-              rel="noopener">GitHub repo</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== COMET SEO AUDIT ===== -->
-    <section id="seo" class="section section--alt" aria-labelledby="seo-heading">
-      <div class="section__inner">
-        <div class="section__label">Real brand · Independent audit</div>
-        <h2 id="seo-heading" class="section__heading">Comet SEO audit</h2>
-        <p class="disclosure disclosure--real">
-          Independent educational audit. Not commissioned by, affiliated with or endorsed by Comet. Data comes from a
-          public crawl and Lighthouse runs on 24 Nov 2026 — the site may have changed since.
-        </p>
-
-        <article class="casestudy" id="casestudy-d" aria-labelledby="cs-d-heading">
-          <div class="casestudy__header">
-            <div class="casestudy__meta">
-              <span class="tag">SEO</span>
-              <span class="tag">Nov 2026</span>
-            </div>
-            <h3 id="cs-d-heading" class="casestudy__title">wearcomet.com — full SEO audit</h3>
-            <p class="casestudy__summary">An independent audit of Comet, an Indian direct-to-consumer sneaker brand on
-              Shopify. Method: Python crawler (21 pages returned data; 12 more were rate-limited by Shopify), Chrome
-              Lighthouse across three page types, and a sitemap review (444 URLs). Deliverables: a 20-page report,
-              12-slide deck, 8-tab Excel workbook, 90-day growth roadmap and three full SEO articles aimed at buyer
-              search queries.</p>
-          </div>
-
-          <!-- Key findings -->
-          <div class="findings-grid">
-            <div class="finding">
-              <span class="finding__score finding__score--good">92</span>
-              <span class="finding__label">Lighthouse SEO score (all 3 page types)</span>
-            </div>
-            <div class="finding">
-              <span class="finding__score finding__score--warn">81 / 81 / 66</span>
-              <span class="finding__label">Accessibility (home / collection / product)</span>
-            </div>
-            <div class="finding">
-              <span class="finding__score finding__score--warn">65 / 65 / 62</span>
-              <span class="finding__label">Best Practices (home / collection / product)</span>
-            </div>
-            <div class="finding">
-              <span class="finding__score finding__score--issue">12 issues</span>
-              <span class="finding__label">Total issues found (critical to low)</span>
-            </div>
-          </div>
-
-          <div class="comet-columns">
-            <div class="comet-col">
-              <h4 class="comet-col__heading">Findings</h4>
-              <ul class="comet-list">
-                <li>More than half of images checked had no alt text</li>
-                <li>Several pages had no meta description</li>
-                <li>Boilerplate H2 headings repeated across pages</li>
-                <li>Very few blog articles — a significant content gap</li>
-              </ul>
-            </div>
-            <div class="comet-col">
-              <h4 class="comet-col__heading">Strengths</h4>
-              <ul class="comet-list comet-list--positive">
-                <li>HTTPS enforced sitewide</li>
-                <li>robots.txt correctly configured</li>
-                <li>Canonical tags in place</li>
-                <li>AI-crawler policy (llms.txt) present</li>
-              </ul>
-            </div>
-            <div class="comet-col">
-              <h4 class="comet-col__heading">90-day plan</h4>
-              <ul class="comet-list">
-                <li>Phase 1 — Foundation: fix critical technical issues</li>
-                <li>Phase 2 — Content: alt text, meta descriptions, blog articles</li>
-                <li>Phase 3 — Growth: keyword targeting, internal linking, monitoring</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Visuals -->
-          <div class="casestudy__gallery" data-lightbox-group="cs-d">
-            <button class="gallery__item gallery__item--featured" data-src="assets/p04-01-seo-score-dashboard.webp"
-              data-alt="Comet SEO score dashboard — Lighthouse scores across three page types"
-              aria-label="View SEO score dashboard">
-              <img src="assets/p04-01-seo-score-dashboard.webp" alt="Comet SEO score dashboard" width="800" height="450"
-                loading="lazy">
-              <span class="gallery__caption">SEO score dashboard</span>
-            </button>
-            <button class="gallery__item gallery__item--featured" data-src="assets/p04-02-issues-breakdown.webp"
-              data-alt="Breakdown of 12 issues by severity — critical, high, medium and low"
-              aria-label="View issues breakdown">
-              <img src="assets/p04-02-issues-breakdown.webp" alt="Issues breakdown chart" width="800" height="450"
-                loading="lazy">
-              <span class="gallery__caption">Issues breakdown</span>
-            </button>
-            <button class="gallery__item" data-src="assets/p04-04-roadmap.webp"
-              data-alt="90-day organic growth roadmap in three phases" aria-label="View 90-day roadmap">
-              <img src="assets/p04-04-roadmap.webp" alt="90-day growth roadmap" width="400" height="225" loading="lazy">
-              <span class="gallery__caption">90-day roadmap</span>
-            </button>
-            <button class="gallery__item" data-src="assets/p04-05-keyword-strategy.webp"
-              data-alt="Keyword strategy map for running shoes and sneaker categories"
-              aria-label="View keyword strategy">
-              <img src="assets/p04-05-keyword-strategy.webp" alt="Keyword strategy" width="400" height="225"
-                loading="lazy">
-              <span class="gallery__caption">Keyword strategy</span>
-            </button>
-            <button class="gallery__item" data-src="assets/p04-06-competitor-landscape.webp"
-              data-alt="Competitor landscape analysis across SEO metrics" aria-label="View competitor landscape">
-              <img src="assets/p04-06-competitor-landscape.webp" alt="Competitor landscape" width="400" height="225"
-                loading="lazy">
-              <span class="gallery__caption">Competitor landscape</span>
-            </button>
-          </div>
-
-          <div class="casestudy__links">
-            <a href="https://github.com/awesomeizing/Comet-SEO-Audit" class="btn btn--outline btn--sm" target="_blank"
-              rel="noopener">GitHub repo</a>
-            <a href="https://github.com/awesomeizing/Comet-SEO-Audit/blob/main/Comet-SEO-Audit.pdf"
-              class="btn btn--outline btn--sm" target="_blank" rel="noopener">Audit report (PDF)</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== DESIGN & BRAND WORK ===== -->
-    <section id="design" class="section" aria-labelledby="design-heading">
-      <div class="section__inner">
-        <div class="section__label">Design work</div>
-        <h2 id="design-heading" class="section__heading">Design and brand work</h2>
-
-        <!-- Monk Bee -->
-        <article class="design-entry" aria-labelledby="monkbee-heading">
-          <h3 id="monkbee-heading" class="design-entry__title">Monk Bee — Instagram poster design</h3>
-          <p class="design-entry__meta">28-day CBT workbook brand · Canva · 2026</p>
-          <p class="design-entry__desc">Two Instagram poster concepts for the workbook launch. Poster 1 is typographic —
-            \u201cPause. Notice. Reframe.\u201d — with a blue, yellow and coral palette and clear headline hierarchy.
-            Poster 2 is photo-led — \u201cCatch the thought. Question the story.\u201d — with a sans-serif headline and
-            an italic serif accent. Both include a brand palette and a call to action.</p>
-
-          <div class="casestudy__gallery" data-lightbox-group="monkbee" id="monkbee-gallery">
-            <button class="gallery__item" data-src="assets/monkbee-1.webp"
-              data-alt="Monk Bee poster design — typographic concept in Canva" aria-label="View Monk Bee poster 1">
-              <img src="assets/monkbee-1.webp" alt="Monk Bee poster 1 — typographic concept" width="600" height="302"
-                loading="lazy">
-              <span class="gallery__caption">Poster concept 1</span>
-            </button>
-            <button class="gallery__item" data-src="assets/monkbee-2.webp"
-              data-alt="Monk Bee poster design — photo-led concept in Canva" aria-label="View Monk Bee poster 2">
-              <img src="assets/monkbee-2.webp" alt="Monk Bee poster 2 — photo-led concept" width="600" height="224"
-                loading="lazy">
-              <span class="gallery__caption">Poster concept 2</span>
-            </button>
-            <button class="gallery__item" data-src="assets/monkbee-3.webp" data-alt="Monk Bee poster design — variant 3"
-              aria-label="View Monk Bee poster 3">
-              <img src="assets/monkbee-3.webp" alt="Monk Bee poster variant 3" width="600" height="224" loading="lazy">
-              <span class="gallery__caption">Poster variant 3</span>
-            </button>
-            <button class="gallery__item" data-src="assets/monkbee-4.webp" data-alt="Monk Bee poster design — variant 4"
-              aria-label="View Monk Bee poster 4">
-              <img src="assets/monkbee-4.webp" alt="Monk Bee poster variant 4" width="600" height="264" loading="lazy">
-              <span class="gallery__caption">Poster variant 4</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- KLAY -->
-        <article class="design-entry" aria-labelledby="klay-heading">
-          <h3 id="klay-heading" class="design-entry__title">KLAY — brand identity for a short-form video app</h3>
-          <p class="design-entry__meta">Personal project · Design system · Jul 2026 – present</p>
-          <p class="design-entry__desc">Brand identity for a short-form video desktop app: a design system with named
-            colour tokens, a typeface stack and an aperture-iris ring as the signature visual motif. The identity
-            defines how the app looks and feels across UI states.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== LEADERSHIP ===== -->
-    <section id="leadership" class="section section--alt" aria-labelledby="leadership-heading">
-      <div class="section__inner">
-        <div class="section__label">Beyond the desk</div>
-        <h2 id="leadership-heading" class="section__heading">Leadership</h2>
-
-        <div class="leadership-grid">
-          <article class="leadership-entry">
-            <h3 class="leadership-entry__title">Fashion team lead — college</h3>
-            <p class="leadership-entry__desc">Led the college\u2019s fashion team to a 2nd-place finish at a college
-              competition.</p>
-          </article>
-          <article class="leadership-entry">
-            <h3 class="leadership-entry__title">Team lead of 4 — SmartBin+ major project</h3>
-            <p class="leadership-entry__meta">Faculty-supervised · Feb 2026 – present</p>
-            <p class="leadership-entry__desc">Led a 4-member team to design and build an IoT waste-monitoring system.
-              Delivered a 25-slide technical review to the faculty panel.</p>
-          </article>
+      <footer class="max-w-[1440px] w-full mx-auto pt-8 border-t border-[#161513]/12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5F5951]">
+        <span>© 2026 Sukesh · Bengaluru, India</span>
+        <div class="flex items-center gap-6">
+          <a href="https://github.com/awesomeizing" target="_blank" rel="noopener noreferrer" class="hover:text-[#161513]">GitHub</a>
+          <a href="https://www.linkedin.com/in/sukesh-%C3%B8-919b52320/" target="_blank" rel="noopener noreferrer" class="hover:text-[#161513]">LinkedIn</a>
+          <a href="mailto:awesomeizing@gmail.com" class="hover:text-[#161513]">awesomeizing@gmail.com</a>
         </div>
-      </div>
+        <button id="back-to-top-btn" type="button" class="inline-flex items-center gap-1.5 text-[#161513] font-medium hover:text-[#A96B43] cursor-pointer">
+          <span>Back to top</span>
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+        </button>
+      </footer>
     </section>
-
-    <!-- ===== CONTACT ===== -->
-    <section id="contact" class="section section--contact" aria-labelledby="contact-heading">
-      <div class="section__inner section__inner--narrow">
-        <h2 id="contact-heading" class="section__heading">Get in touch</h2>
-        <p class="contact__sub">I\u2019m looking for a digital marketing internship — social media, performance or SEO.
-          If the work above looks like a fit, I\u2019d love to hear from you.</p>
-
-        <div class="contact__links">
-          <a href="mailto:awesomeizing@gmail.com" class="contact__link">awesomeizing@gmail.com</a>
-          <a href="https://www.linkedin.com/in/sukesh-%C3%B8-919b52320/" class="contact__link" target="_blank"
-            rel="noopener">LinkedIn →</a>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- ===== LIGHTBOX DIALOG ===== -->
-  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
-    <div class="lightbox__inner">
-      <button class="lightbox__close" id="lightboxClose" aria-label="Close image viewer">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
+  <!-- INTERACTIVE CASE STUDY SLIDE-OVER MODAL -->
+  <div id="case-modal-backdrop" class="case-modal-backdrop" aria-hidden="true"></div>
+  <aside id="case-modal-panel" class="case-modal-panel" role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
+    <div class="sticky top-0 z-20 px-6 sm:px-9 py-4 bg-[#F4F1EA]/95 backdrop-blur-md border-b border-[#161513]/12 flex items-center justify-between gap-4">
+      <div>
+        <span id="case-modal-kicker" class="text-[11px] uppercase tracking-[0.16em] text-[#A96B43] font-medium">Case Study</span>
+        <h3 id="case-modal-title" class="font-display text-3xl sm:text-4xl text-[#161513]">Project Title</h3>
+      </div>
+      <button id="case-modal-close" type="button" aria-label="Close case study" class="p-2.5 rounded-full border border-[#161513]/15 bg-[#FAF8F3] hover:bg-[#161513] hover:text-[#FAF8F3] transition-colors cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
       </button>
-      <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous image">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          aria-hidden="true">
-          <polyline points="15 18 9 12 15 6" />
-        </svg>
-      </button>
-      <figure class="lightbox__figure">
-        <img src="" alt="" id="lightboxImg" class="lightbox__img">
-        <figcaption id="lightboxCaption" class="lightbox__caption"></figcaption>
-      </figure>
-      <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next image">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          aria-hidden="true">
-          <polyline points="9 18 15 12 9 6" />
-        </svg>
-      </button>
-      <div class="lightbox__count" id="lightboxCount" aria-live="polite"></div>
     </div>
-  </dialog>
+    <div id="case-modal-body" class="p-6 sm:p-9 space-y-8"></div>
+  </aside>
 
-  <script src="script.js"></script>
+  <!-- FULLSCREEN IMAGE LIGHTBOX -->
+  <div id="lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="max-w-5xl w-full flex flex-col items-center">
+      <div class="w-full flex items-center justify-between text-[#FAF8F3] mb-3">
+        <p id="lightbox-caption" class="text-xs sm:text-sm text-[#D8C9B5]"></p>
+        <button id="lightbox-close" type="button" aria-label="Close image preview" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <img id="lightbox-img" src="" alt="Enlarged project asset" class="max-h-[82vh] max-w-full rounded-xl object-contain bg-[#1A1816]" />
+    </div>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toast" class="toast-pill px-4 py-2.5 rounded-full bg-[#161513] text-[#FAF8F3] text-xs font-medium shadow-lg" role="status" aria-live="polite">
+    Copied awesomeizing@gmail.com to clipboard
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = window.innerWidth < 768;
+
+      function initHero3D() {
+        const canvas = document.getElementById('hero-canvas');
+        if (!canvas || typeof THREE === 'undefined') return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !isMobile, alpha: true, powerPreference: 'high-performance' });
+        } catch (err) {
+          canvas.style.display = 'none';
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xEDE6DA);
+        scene.fog = new THREE.Fog(0xEDE6DA, 12, 32);
+
+        const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 1.85, 8.6);
+        camera.lookAt(0, 1.55, 0);
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = !isMobile;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.08;
+
+        const hemiLight = new THREE.HemisphereLight(0xFFFBF2, 0xCBBBA4, 0.92);
+        scene.add(hemiLight);
+
+        const sunLight = new THREE.DirectionalLight(0xFFF3DE, 1.35);
+        sunLight.position.set(6.5, 9.5, 6.0);
+        if (!isMobile) {
+          sunLight.castShadow = true;
+          sunLight.shadow.mapSize.width = 1024;
+          sunLight.shadow.mapSize.height = 1024;
+          sunLight.shadow.camera.near = 1;
+          sunLight.shadow.camera.far = 28;
+          sunLight.shadow.camera.left = -8;
+          sunLight.shadow.camera.right = 8;
+          sunLight.shadow.camera.top = 8;
+          sunLight.shadow.camera.bottom = -8;
+          sunLight.shadow.bias = -0.0005;
+        }
+        scene.add(sunLight);
+
+        const fillLight = new THREE.DirectionalLight(0xDCE8F4, 0.45);
+        fillLight.position.set(-7, 5, -4);
+        scene.add(fillLight);
+
+        const plasterMat = new THREE.MeshStandardMaterial({ color: 0xEFE9DF, roughness: 0.88, metalness: 0.02 });
+        const ivorySculptureMat = new THREE.MeshStandardMaterial({ color: 0xF7F3EA, roughness: 0.52, metalness: 0.04 });
+        const sandstoneMat = new THREE.MeshStandardMaterial({ color: 0xD7C6B0, roughness: 0.68, metalness: 0.06 });
+        const clayMat = new THREE.MeshStandardMaterial({ color: 0xB87A52, roughness: 0.48, metalness: 0.08 });
+        const floorMat = new THREE.MeshStandardMaterial({ color: 0xD5C3AA, roughness: 0.82, metalness: 0.02 });
+        const skyMat = new THREE.MeshBasicMaterial({ color: 0xDCE7F2 });
+
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(36, 36), floorMat);
+        floor.rotation.x = -Math.PI / 2;
+        floor.receiveShadow = true;
+        scene.add(floor);
+
+        const backWallGroup = new THREE.Group();
+        const wallZ = -4.6;
+        [-6.2, -2.4, 2.4, 6.2].forEach(function (px) {
+          const pillar = new THREE.Mesh(new THREE.BoxGeometry(1.5, 9, 0.8), plasterMat);
+          pillar.position.set(px, 4.5, wallZ);
+          pillar.receiveShadow = true;
+          backWallGroup.add(pillar);
+        });
+
+        const headerBeam = new THREE.Mesh(new THREE.BoxGeometry(16, 2.2, 0.8), plasterMat);
+        headerBeam.position.set(0, 7.9, wallZ);
+        backWallGroup.add(headerBeam);
+
+        const skyBackdrop = new THREE.Mesh(new THREE.PlaneGeometry(24, 14), skyMat);
+        skyBackdrop.position.set(0, 5.2, wallZ - 1.2);
+        backWallGroup.add(skyBackdrop);
+
+        [-4.3, 0, 4.3].forEach(function (wx) {
+          const mullionV = new THREE.Mesh(new THREE.BoxGeometry(0.06, 6.8, 0.1), sandstoneMat);
+          mullionV.position.set(wx, 3.4, wallZ - 0.2);
+          backWallGroup.add(mullionV);
+          const mullionH = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.06, 0.1), sandstoneMat);
+          mullionH.position.set(wx, 3.6, wallZ - 0.2);
+          backWallGroup.add(mullionH);
+        });
+        scene.add(backWallGroup);
+
+        const leftPlinth = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.75, 1.15), plasterMat);
+        leftPlinth.position.set(-3.4, 0.875, -1.1);
+        leftPlinth.castShadow = true;
+        leftPlinth.receiveShadow = true;
+        scene.add(leftPlinth);
+
+        const leftSculpture = new THREE.Mesh(new THREE.IcosahedronGeometry(0.46, 0), ivorySculptureMat);
+        leftSculpture.position.set(-3.4, 2.25, -1.1);
+        leftSculpture.castShadow = true;
+        scene.add(leftSculpture);
+
+        const rightPlinth = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.55, 1.15), plasterMat);
+        rightPlinth.position.set(3.45, 0.775, -1.2);
+        rightPlinth.castShadow = true;
+        rightPlinth.receiveShadow = true;
+        scene.add(rightPlinth);
+
+        const rightSculpture = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.14, 16, 36), sandstoneMat);
+        rightSculpture.position.set(3.45, 2.15, -1.2);
+        rightSculpture.castShadow = true;
+        scene.add(rightSculpture);
+
+        const centerpiece = new THREE.Group();
+        centerpiece.position.set(0, 0, 0.2);
+
+        const rockBase = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.35, 1.05, 7), plasterMat);
+        rockBase.position.y = 0.525;
+        rockBase.castShadow = true;
+        rockBase.receiveShadow = true;
+        centerpiece.add(rockBase);
+
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 1.35, 16), sandstoneMat);
+        stem.position.y = 1.6;
+        stem.castShadow = true;
+        centerpiece.add(stem);
+
+        const crownGroup = new THREE.Group();
+        crownGroup.position.set(0, 2.55, 0);
+
+        const coreSphere = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 32), clayMat);
+        coreSphere.castShadow = true;
+        crownGroup.add(coreSphere);
+
+        const petalCount = 8;
+        for (let i = 0; i < petalCount; i++) {
+          const angle = (i / petalCount) * Math.PI * 2;
+          const petal = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 24), ivorySculptureMat);
+          petal.scale.set(0.75, 1.48, 0.48);
+          petal.position.set(Math.cos(angle) * 0.76, Math.sin(angle) * 0.76, 0);
+          petal.rotation.z = angle - Math.PI / 2;
+          petal.castShadow = true;
+          crownGroup.add(petal);
+        }
+
+        const haloRing = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.025, 12, 64), sandstoneMat);
+        haloRing.rotation.x = Math.PI / 3;
+        crownGroup.add(haloRing);
+
+        centerpiece.add(crownGroup);
+        scene.add(centerpiece);
+
+        let targetX = 0;
+        let targetY = 0;
+        let scrollProgress = 0;
+
+        window.addEventListener('pointermove', function (e) {
+          targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+          targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+
+        window.addEventListener('scroll', function () {
+          scrollProgress = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1.2);
+        }, { passive: true });
+
+        window.addEventListener('resize', function () {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+
+          if (!prefersReducedMotion) {
+            crownGroup.rotation.z = Math.sin(t * 0.35) * 0.08;
+            crownGroup.rotation.y = targetX * 0.28 + Math.sin(t * 0.45) * 0.06;
+            crownGroup.position.y = 2.55 + Math.sin(t * 0.9) * 0.05;
+            haloRing.rotation.z = t * 0.22;
+            leftSculpture.rotation.y = t * 0.28;
+            leftSculpture.rotation.x = t * 0.16;
+            rightSculpture.rotation.y = -t * 0.32;
+            rightSculpture.rotation.x = Math.sin(t * 0.5) * 0.25;
+          }
+
+          camera.position.x += (targetX * 0.65 - camera.position.x) * 0.04;
+          camera.position.y += (1.85 - targetY * 0.32 + scrollProgress * 0.65 - camera.position.y) * 0.04;
+          camera.position.z += (8.6 - scrollProgress * 1.4 - camera.position.z) * 0.04;
+          camera.lookAt(0, 1.58, 0);
+
+          renderer.render(scene, camera);
+        }
+        animate();
+      }
+      initHero3D();
+
+      if (window.gsap && !prefersReducedMotion) {
+        if (window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+        }
+        gsap.from('.hero-reveal', {
+          y: 26,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.12,
+          ease: 'power3.out'
+        });
+
+        document.querySelectorAll('.reveal-up').forEach(function (el) {
+          gsap.from(el, {
+            y: 32,
+            opacity: 0,
+            duration: 0.85,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 86%',
+              once: true
+            }
+          });
+        });
+      }
+
+      if (!isMobile && !prefersReducedMotion) {
+        document.querySelectorAll('.magnetic-btn').forEach(function (btn) {
+          btn.addEventListener('mousemove', function (e) {
+            const rect = btn.getBoundingClientRect();
+            const dx = (e.clientX - rect.left - rect.width / 2) * 0.18;
+            const dy = (e.clientY - rect.top - rect.height / 2) * 0.22;
+            btn.style.transform = 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px)';
+          });
+          btn.addEventListener('mouseleave', function () {
+            btn.style.transform = 'translate(0, 0)';
+          });
+        });
+      }
+
+      const topNav = document.getElementById('top-nav');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('section[id]');
+
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 40) {
+          topNav.classList.add('scrolled');
+        } else {
+          topNav.classList.remove('scrolled');
+        }
+
+        let currentId = 'home';
+        sections.forEach(function (sec) {
+          const top = sec.offsetTop - 160;
+          if (window.scrollY >= top) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+        navLinks.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('data-section') === currentId);
+        });
+      }, { passive: true });
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      const manifestoSection = document.getElementById('manifesto');
+      const manifestoOrb = document.getElementById('manifesto-orb');
+      const manifestoToggle = document.getElementById('manifesto-toggle');
+      const manifestoText = document.getElementById('manifesto-text');
+      const manifestoStates = [
+        'CREATIVE<br />TECHNOLOGIST<br />&amp; STRATEGIST',
+        'MARKETING<br />PRODUCT<br />ENGINEERING',
+        'IDEAS INTO<br />CAMPAIGNS<br />&amp; PRODUCTS'
+      ];
+      let manifestoIdx = 0;
+
+      if (manifestoToggle && manifestoText) {
+        manifestoToggle.addEventListener('click', function () {
+          manifestoIdx = (manifestoIdx + 1) % manifestoStates.length;
+          manifestoText.style.opacity = '0';
+          setTimeout(function () {
+            manifestoText.innerHTML = manifestoStates[manifestoIdx];
+            manifestoText.style.opacity = '1';
+          }, 180);
+        });
+      }
+
+      if (manifestoSection && manifestoOrb && !isMobile && !prefersReducedMotion) {
+        manifestoSection.addEventListener('mousemove', function (e) {
+          const rect = manifestoSection.getBoundingClientRect();
+          manifestoOrb.style.left = (e.clientX - rect.left) + 'px';
+          manifestoOrb.style.top = (e.clientY - rect.top) + 'px';
+        });
+      }
+
+      const lensData = [
+        {
+          pill: 'Brand & Growth',
+          title: 'CAMPAIGN STRATEGIST',
+          desc: 'Personas, positioning, 30-day social systems, Meta Ads unit economics, and technical SEO audits.'
+        },
+        {
+          pill: 'Product & Desktop',
+          title: 'PRODUCT ENGINEER',
+          desc: 'Local-first Electron + React applications, FFmpeg media pipelines, and zero-trust AIOps telemetry.'
+        },
+        {
+          pill: 'Vision & Hardware',
+          title: 'AI & IOT BUILDER',
+          desc: 'PyTorch Vision Transformers with Grad-CAM explainability, OpenCV emotion pipelines, and ESP32 sensor fleets.'
+        }
+      ];
+      let lensIdx = 0;
+      const lensNextBtn = document.getElementById('lens-next-btn');
+      if (lensNextBtn) {
+        lensNextBtn.addEventListener('click', function () {
+          lensIdx = (lensIdx + 1) % lensData.length;
+          const item = lensData[lensIdx];
+          document.getElementById('lens-pill').textContent = item.pill;
+          document.getElementById('lens-title').textContent = item.title;
+          document.getElementById('lens-desc').textContent = item.desc;
+        });
+      }
+
+      const filterBtns = document.querySelectorAll('.work-filter-btn');
+      const showcaseArticles = document.querySelectorAll('#work article[data-category]');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            const active = b === btn;
+            b.className = active
+              ? 'work-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-[#161513] text-[#FAF8F3] transition-colors cursor-pointer'
+              : 'work-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-[#FAF8F3] text-[#5F5951] border border-[#161513]/12 hover:text-[#161513] transition-colors cursor-pointer';
+          });
+          showcaseArticles.forEach(function (art) {
+            const cat = art.getAttribute('data-category');
+            art.style.display = (filter === 'all' || cat === filter) ? '' : 'none';
+          });
+        });
+      });
+
+      const klayScrubber = document.getElementById('klay-scrubber');
+      const klayTimecode = document.getElementById('klay-timecode');
+      const klayCaption = document.getElementById('klay-caption-display');
+      const klayMetaTitle = document.getElementById('klay-meta-title');
+      const klayFrame = document.getElementById('klay-preview-frame');
+
+      const klayMoments = [
+        { tc: '00:02.1', cap: 'STOP EDITING <span class="text-[#EBD9BE]">MANUALLY</span>', meta: 'Title: "Why Creators Are Switching to Local-First AI Video Tools"' },
+        { tc: '00:08.4', cap: 'LOCAL-FIRST <span class="text-[#EBD9BE]">AI VIDEO</span> PIPELINE', meta: 'Title: "How Local-First AI Cuts Short-Form Editing Time in Half"' },
+        { tc: '00:16.7', cap: 'FASTER-WHISPER <span class="text-[#EBD9BE]">WORD SYNC</span>', meta: 'Title: "Automated Animated Captions with Faster-Whisper + FFmpeg"' },
+        { tc: '00:24.0', cap: 'ONE CLICK <span class="text-[#EBD9BE]">MULTI-PLATFORM</span>', meta: 'Title: "Batch-Publishing Shorts with Gemini AI Metadata &amp; SQLite"' }
+      ];
+
+      if (klayScrubber) {
+        klayScrubber.addEventListener('input', function () {
+          const val = parseInt(klayScrubber.value, 10);
+          const idx = Math.min(klayMoments.length - 1, Math.floor((val / 100) * klayMoments.length));
+          const m = klayMoments[idx];
+          klayTimecode.textContent = m.tc;
+          klayCaption.innerHTML = m.cap;
+          klayMetaTitle.textContent = m.meta;
+        });
+      }
+
+      document.querySelectorAll('.klay-style-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.klay-style-btn').forEach(function (b) {
+            b.className = 'klay-style-btn px-3 py-1 rounded-full text-[11px] bg-white/10 text-white/75 hover:bg-white/20 cursor-pointer';
+          });
+          btn.className = 'klay-style-btn px-3 py-1 rounded-full text-[11px] bg-[#D8C9B5] text-[#161513] font-medium cursor-pointer';
+          const style = btn.getAttribute('data-style');
+          if (style === 'editorial') {
+            klayCaption.className = 'font-serif-editorial italic text-2xl leading-tight text-[#FAF8F3]';
+          } else if (style === 'karaoke') {
+            klayCaption.className = 'font-mono-tech text-base font-semibold bg-[#A96B43] px-2.5 py-1.5 rounded-lg text-[#FAF8F3]';
+          } else {
+            klayCaption.className = 'font-display text-2xl leading-tight tracking-wide text-[#FAF8F3] drop-shadow-[0_4px_14px_rgba(0,0,0,0.85)]';
+          }
+        });
+      });
+
+      document.querySelectorAll('.klay-aspect-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.klay-aspect-btn').forEach(function (b) {
+            b.className = 'klay-aspect-btn px-2.5 py-1 rounded text-[11px] font-mono-tech bg-white/8 text-white/70 hover:bg-white/15 cursor-pointer';
+          });
+          btn.className = 'klay-aspect-btn px-2.5 py-1 rounded text-[11px] font-mono-tech bg-[#D8C9B5] text-[#161513] font-medium cursor-pointer';
+          const aspect = btn.getAttribute('data-aspect');
+          if (aspect === '1:1') {
+            klayFrame.style.width = '280px';
+            klayFrame.style.height = '280px';
+          } else {
+            klayFrame.style.width = '220px';
+            klayFrame.style.height = '340px';
+          }
+        });
+      });
+
+      const veilopsBtn = document.getElementById('veilops-outage-btn');
+      const veilopsLine = document.getElementById('veilops-egress-line');
+      const veilopsWalStatus = document.getElementById('veilops-wal-status');
+      const veilopsMsg = document.getElementById('veilops-status-msg');
+      let veilopsOutage = false;
+
+      if (veilopsBtn) {
+        veilopsBtn.addEventListener('click', function () {
+          veilopsOutage = !veilopsOutage;
+          if (veilopsOutage) {
+            veilopsBtn.textContent = 'Restore Cloud & Drain WAL';
+            veilopsLine.setAttribute('stroke', '#EF4444');
+            veilopsLine.classList.add('flow-line-paused');
+            veilopsWalStatus.textContent = '142 Buffered · Zero Loss';
+            veilopsWalStatus.setAttribute('fill', '#FBBF24');
+            veilopsMsg.textContent = '▲ CLOUD UNREACHABLE: Tier 1 Local Collector buffering SHA-256 batches in SQLite WAL outbox.';
+            veilopsMsg.className = 'text-xs font-mono-tech text-amber-300 mt-2';
+          } else {
+            veilopsBtn.textContent = 'Simulate Cloud Outage';
+            veilopsLine.setAttribute('stroke', '#34D399');
+            veilopsLine.classList.remove('flow-line-paused');
+            veilopsWalStatus.textContent = '100% Drained · 0 Dup';
+            veilopsWalStatus.setAttribute('fill', '#34D399');
+            veilopsMsg.textContent = '● RECOVERED: 100% matched backlog drained to Supabase Realtime with 0 duplicates (verified SLA).';
+            veilopsMsg.className = 'text-xs font-mono-tech text-emerald-300/90 mt-2';
+          }
+        });
+      }
+
+      const smartbinState = [
+        { id: 'Bin #01', zone: 'Main Block', fill: 42 },
+        { id: 'Bin #02', zone: 'Cafeteria', fill: 76 },
+        { id: 'Bin #03', zone: 'Library Quad', fill: 88 },
+        { id: 'Bin #04', zone: 'Lab Wing', fill: 29 }
+      ];
+
+      function renderSmartBins() {
+        const grid = document.getElementById('smartbin-grid');
+        const alertEl = document.getElementById('smartbin-route-alert');
+        if (!grid) return;
+        let maxBin = smartbinState[0];
+        grid.innerHTML = smartbinState.map(function (b) {
+          if (b.fill > maxBin.fill) maxBin = b;
+          const barColor = b.fill >= 80 ? 'bg-[#A96B43]' : (b.fill >= 55 ? 'bg-[#C9A26B]' : 'bg-emerald-700');
+          return (
+            '<div class="rounded-xl bg-[#FAF8F3] border border-[#161513]/10 p-3.5 flex flex-col justify-between">' +
+              '<div class="flex items-center justify-between text-[11px] font-mono-tech text-[#5F5951]">' +
+                '<span>' + b.id + '</span>' +
+                '<span class="font-semibold text-[#161513]">' + b.fill + '%</span>' +
+              '</div>' +
+              '<div class="my-3 h-20 w-full rounded-lg bg-[#EAE3D5] overflow-hidden flex items-end">' +
+                '<div class="w-full ' + barColor + ' transition-all duration-500" style="height:' + b.fill + '%"></div>' +
+              '</div>' +
+              '<p class="text-[11px] text-[#5F5951] truncate">' + b.zone + '</p>' +
+            '</div>'
+          );
+        }).join('');
+        if (alertEl) {
+          alertEl.textContent = 'Route Priority: ' + maxBin.id + ' (' + maxBin.fill + '% · ' + maxBin.zone + ')';
+        }
+      }
+      renderSmartBins();
+
+      const smartbinSimBtn = document.getElementById('smartbin-sim-btn');
+      if (smartbinSimBtn) {
+        smartbinSimBtn.addEventListener('click', function () {
+          smartbinState.forEach(function (b) {
+            const delta = Math.floor(Math.random() * 34) - 10;
+            b.fill = Math.max(12, Math.min(98, b.fill + delta));
+          });
+          renderSmartBins();
+        });
+      }
+
+      document.querySelectorAll('.archive-row').forEach(function (row) {
+        row.addEventListener('click', function (e) {
+          if (e.target.closest('a') || e.target.closest('[data-lightbox]')) return;
+          const key = row.getAttribute('data-archive');
+          const detail = document.getElementById('archive-detail-' + key);
+          if (detail) {
+            detail.classList.toggle('hidden');
+          }
+        });
+      });
+
+      const modalBackdrop = document.getElementById('case-modal-backdrop');
+      const modalPanel = document.getElementById('case-modal-panel');
+      const modalKicker = document.getElementById('case-modal-kicker');
+      const modalTitle = document.getElementById('case-modal-title');
+      const modalBody = document.getElementById('case-modal-body');
+      const modalClose = document.getElementById('case-modal-close');
+
+      const caseStudies = {
+        aerorun: {
+          kicker: 'Flagship 01 · Integrated Marketing Campaign (3 Repositories)',
+          title: 'AERORUN — ₹5,999 SNEAKER LAUNCH',
+          render: function () {
+            return (
+              '<div class="p-4 rounded-xl bg-[#EFE7DA] border border-[#161513]/10 text-xs text-[#4E4942]">' +
+                '<strong class="text-[#161513]">Critical Disclosure:</strong> AeroRun is a fictional concept brand aimed at 18–25-year-olds in Indian metros. All campaign performance figures are simulated. Independent educational work — not an official Nike campaign.' +
+              '</div>' +
+              '<div class="flex flex-wrap gap-2" role="tablist">' +
+                '<button type="button" class="aero-tab-btn px-4 py-2 rounded-full text-xs font-medium bg-[#161513] text-[#FAF8F3] cursor-pointer" data-tab="chA">Chapter A · Launch Strategy</button>' +
+                '<button type="button" class="aero-tab-btn px-4 py-2 rounded-full text-xs font-medium bg-[#FAF8F3] text-[#5F5951] border border-[#161513]/15 cursor-pointer" data-tab="chB">Chapter B · 30-Day Social</button>' +
+                '<button type="button" class="aero-tab-btn px-4 py-2 rounded-full text-xs font-medium bg-[#FAF8F3] text-[#5F5951] border border-[#161513]/15 cursor-pointer" data-tab="chC">Chapter C · Meta Ads Model</button>' +
+              '</div>' +
+              '<div id="aero-tab-content"></div>'
+            );
+          },
+          afterRender: function () {
+            const tabs = {
+              chA:
+                '<div class="space-y-6">' +
+                  '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">' +
+                    '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-display text-3xl">₹5,999</p><p class="text-[11px] text-[#5F5951]">Concept Price Point</p></div>' +
+                    '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-display text-3xl">₹1,00,000</p><p class="text-[11px] text-[#5F5951]">Hypothetical Budget</p></div>' +
+                    '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-display text-3xl">32p / 12s</p><p class="text-[11px] text-[#5F5951]">Report &amp; Exec Deck</p></div>' +
+                    '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-display text-3xl">3</p><p class="text-[11px] text-[#5F5951]">Personas (Aarav, Meera, Kabir)</p></div>' +
+                  '</div>' +
+                  '<p class="text-sm text-[#4E4942] leading-relaxed">Complete go-to-market launch strategy spanning 3 detailed buyer personas, customer journey mapping, competitor &amp; price-ladder analysis, funnel architecture, and channel budget allocation. Generated via custom Node.js + HTML/CSS pipelines.</p>' +
+                  '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
+                    '<img src="assets/p01-persona-aarav.webp" alt="Persona Aarav" class="rounded-xl border border-[#161513]/10 cursor-pointer" data-lightbox="assets/p01-persona-aarav.webp" data-caption="Chapter A — Persona 01: Aarav" />' +
+                    '<img src="assets/p01-journey-map.webp" alt="Customer Journey Map" class="rounded-xl border border-[#161513]/10 cursor-pointer" data-lightbox="assets/p01-journey-map.webp" data-caption="Chapter A — Customer Journey Map" />' +
+                    '<img src="assets/p01-price-ladder.webp" alt="Price Ladder" class="rounded-xl border border-[#161513]/10 cursor-pointer" data-lightbox="assets/p01-price-ladder.webp" data-caption="Chapter A — Competitor Price Ladder" />' +
+                    '<img src="assets/p01-funnel.webp" alt="Marketing Funnel" class="rounded-xl border border-[#161513]/10 cursor-pointer" data-lightbox="assets/p01-funnel.webp" data-caption="Chapter A — Launch Marketing Funnel" />' +
+                  '</div>' +
+                  '<a href="https://github.com/awesomeizing/AeroRun" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-medium text-[#161513] underline underline-offset-4">Open AeroRun Strategy Repository →</a>' +
+                '</div>',
+              chB:
+                '<div class="space-y-6">' +
+                  '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">' +
+                    '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-display text-3xl">50</p><p class="text-[11px] text-[#5F5951]">Finished IG Assets</p></div>' +
+                    '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-display text-3xl">8 / 28</p><p class="text-[11px] text-[#5F5951]">Reel Scripts &amp; Captions</p></div>' +
+                    '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-display text-3xl">₹25,000</p><p class="text-[11px] text-[#5F5951]">Creator Budget</p></div>' +
+                    '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-display text-3xl">4</p><p class="text-[11px] text-[#5F5951]">Content Pillars</p></div>' +
+                  '</div>' +
+                  '<p class="text-sm text-[#4E4942] leading-relaxed">30-day Instagram &amp; Facebook campaign (11 Jan – 9 Feb 2027) structured across 4 content pillars: Style (40%), Proven (25%), Comfort (25%), and Offer (10%). Includes 12 feed posts, 8 Reel covers, 15 Story frames, 15 carousel slides, an Excel editorial calendar, and a monthly reporting template.</p>' +
+                  '<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">' +
+                    '<img src="assets/p02-post-p01.webp" alt="Post P01" class="rounded-xl border border-[#161513]/10 cursor-pointer" data-lightbox="assets/p02-post-p01.webp" data-caption="Chapter B — Instagram Post Creative P01" />' +
+                    '<img src="assets/p02-reel-r01-cover.webp" alt="Reel R01" class="rounded-xl border border-[#161513]/10 cursor-pointer" data-lightbox="assets/p02-reel-r01-cover.webp" data-caption="Chapter B — Reel Cover R01" />' +
+                    '<img src="assets/p02-carousel-c01-1.webp" alt="Carousel C01" class="rounded-xl border border-[#161513]/10 cursor-pointer" data-lightbox="assets/p02-carousel-c01-1.webp" data-caption="Chapter B — Carousel Slide C01" />' +
+                  '</div>' +
+                  '<a href="https://github.com/awesomeizing/AeroRun-Social" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-medium text-[#161513] underline underline-offset-4">Open AeroRun-Social Repository →</a>' +
+                '</div>',
+              chC:
+                '<div class="space-y-6">' +
+                  '<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">' +
+                    '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-display text-3xl text-[#A96B43]">₹1,695</p><p class="text-[11px] text-[#5F5951]">Simulated Expected CPA</p></div>' +
+                    '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-display text-3xl">₹1,738</p><p class="text-[11px] text-[#5F5951]">Break-Even CPA</p></div>' +
+                    '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-display text-3xl">6 Ads</p><p class="text-[11px] text-[#5F5951]">3 Simulated Scenarios</p></div>' +
+                  '</div>' +
+                  '<p class="text-sm text-[#4E4942] leading-relaxed">Full Meta Ads performance marketing architecture built in Excel with 3 simulated performance scenarios, audience segmentation, 6 ad mockups (1A–3B), landing page wireframe, and budget optimiser — identifying landing-page conversion as the primary funnel leak.</p>' +
+                  '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
+                    '<img src="assets/p03-campaign-structure.webp" alt="Meta Ads Campaign Structure" class="rounded-xl border border-[#161513]/10 cursor-pointer" data-lightbox="assets/p03-campaign-structure.webp" data-caption="Chapter C — Meta Ads Campaign Architecture" />' +
+                    '<img src="assets/p03-landing-page-wireframe.webp" alt="Landing Page Wireframe" class="rounded-xl border border-[#161513]/10 cursor-pointer" data-lightbox="assets/p03-landing-page-wireframe.webp" data-caption="Chapter C — Conversion-Focused Landing Page Wireframe" />' +
+                  '</div>' +
+                  '<a href="https://github.com/awesomeizing/AeroRun-Meta-Ads" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-medium text-[#161513] underline underline-offset-4">Open AeroRun-Meta-Ads Repository →</a>' +
+                '</div>'
+            };
+
+            const contentEl = document.getElementById('aero-tab-content');
+            function showTab(key) {
+              contentEl.innerHTML = tabs[key];
+              bindLightboxTriggers(contentEl);
+              document.querySelectorAll('.aero-tab-btn').forEach(function (b) {
+                const active = b.getAttribute('data-tab') === key;
+                b.className = active
+                  ? 'aero-tab-btn px-4 py-2 rounded-full text-xs font-medium bg-[#161513] text-[#FAF8F3] cursor-pointer'
+                  : 'aero-tab-btn px-4 py-2 rounded-full text-xs font-medium bg-[#FAF8F3] text-[#5F5951] border border-[#161513]/15 cursor-pointer';
+              });
+            }
+            document.querySelectorAll('.aero-tab-btn').forEach(function (btn) {
+              btn.addEventListener('click', function () { showTab(btn.getAttribute('data-tab')); });
+            });
+            showTab('chA');
+          }
+        },
+        comet: {
+          kicker: 'Flagship 02 · Independent Technical SEO Audit',
+          title: 'COMET (WEARCOMET.COM) SEO AUDIT',
+          render: function () {
+            return (
+              '<div class="p-4 rounded-xl bg-[#EFE7DA] border border-[#161513]/10 text-xs text-[#4E4942]">' +
+                '<strong class="text-[#161513]">Disclosure:</strong> Independent educational audit crawled on Nov 24, 2026. Not commissioned or endorsed by Comet; recommendations are not claimed as implemented.' +
+              '</div>' +
+              '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">' +
+                '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-display text-3xl text-[#A96B43]">58%</p><p class="text-[11px] text-[#5F5951]">Images Missing Alt Text</p></div>' +
+                '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-display text-3xl">7</p><p class="text-[11px] text-[#5F5951]">Pages Missing Meta Desc.</p></div>' +
+                '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-display text-3xl">3</p><p class="text-[11px] text-[#5F5951]">Lighthouse Page Types</p></div>' +
+                '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-display text-3xl">8 Tabs</p><p class="text-[11px] text-[#5F5951]">Excel Audit Workbook</p></div>' +
+              '</div>' +
+              '<p class="text-sm text-[#4E4942] leading-relaxed">Built a custom Python crawler covering 28 pages alongside Google Lighthouse audits across Homepage, Collection, and Product templates. Uncovered repeated boilerplate H2 headings, missing image alt attributes, and unoptimized buyer-intent keyword gaps. Delivered a 15-page audit report (repo), 40-point on-page checklist, 90-day growth roadmap, and 3 full SEO blog articles.</p>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
+                '<img src="assets/p04-05-keyword-strategy.webp" alt="Keyword Strategy" class="rounded-xl border border-[#161513]/10 cursor-pointer" data-lightbox="assets/p04-05-keyword-strategy.webp" data-caption="Comet SEO Audit — Buyer-Intent Keyword Strategy" />' +
+                '<img src="assets/p04-06-competitor-landscape.webp" alt="Competitor Landscape" class="rounded-xl border border-[#161513]/10 cursor-pointer" data-lightbox="assets/p04-06-competitor-landscape.webp" data-caption="Comet SEO Audit — Competitor Organic Landscape" />' +
+                '<img src="https://raw.githubusercontent.com/awesomeizing/Comet-SEO-Audit/main/visuals/03-technical-checklist.png" alt="Technical Checklist" class="rounded-xl border border-[#161513]/10 cursor-pointer" data-lightbox="https://raw.githubusercontent.com/awesomeizing/Comet-SEO-Audit/main/visuals/03-technical-checklist.png" data-caption="Comet SEO Audit — 40-Point Technical Checklist" />' +
+                '<img src="https://raw.githubusercontent.com/awesomeizing/Comet-SEO-Audit/main/visuals/07-blog-content-strategy.png" alt="Blog Content Strategy" class="rounded-xl border border-[#161513]/10 cursor-pointer" data-lightbox="https://raw.githubusercontent.com/awesomeizing/Comet-SEO-Audit/main/visuals/07-blog-content-strategy.png" data-caption="Comet SEO Audit — Blog Content Strategy" />' +
+              '</div>' +
+              '<a href="https://github.com/awesomeizing/Comet-SEO-Audit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-medium text-[#161513] underline underline-offset-4">Open Comet-SEO-Audit Repository →</a>'
+            );
+          }
+        },
+        klay: {
+          kicker: 'Flagship 03 · Local-First AI Desktop Product',
+          title: 'KLAY / AI SHORTS STUDIO',
+          render: function () {
+            return (
+              '<div class="p-4 rounded-xl bg-[#EFE7DA] border border-[#161513]/10 text-xs text-[#4E4942]">' +
+                '<strong class="text-[#161513]">Repository Visibility:</strong> AI-Shorts-Studio is a private repository. This showcase reflects verified product architecture and the KLAY brand identity design system (Jul 2026 – Present) without exposing private source code.' +
+              '</div>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-[#4E4942]">' +
+                '<div class="p-5 rounded-xl bg-[#FAF8F3] border border-[#161513]/10">' +
+                  '<h4 class="font-medium text-[#161513] mb-2">Desktop &amp; Media Architecture</h4>' +
+                  '<ul class="space-y-1.5 text-xs"><li>• Electron shell + React timeline editor</li><li>• Local FFmpeg rendering &amp; 9:16 video reframing</li><li>• Faster-Whisper local word-level transcription</li><li>• Animated caption templates &amp; cover/thumbnail design</li></ul>' +
+                '</div>' +
+                '<div class="p-5 rounded-xl bg-[#FAF8F3] border border-[#161513]/10">' +
+                  '<h4 class="font-medium text-[#161513] mb-2">AI Metadata &amp; Publishing</h4>' +
+                  '<ul class="space-y-1.5 text-xs"><li>• Gemini AI title, hook, and metadata generation</li><li>• Local content library management</li><li>• Multi-platform publishing workflow</li><li>• Related automation: YouTube Shorts Python/SQLite batch scheduler</li></ul>' +
+                '</div>' +
+              '</div>' +
+              '<div class="p-5 rounded-xl bg-[#161513] text-[#FAF8F3] text-xs space-y-2">' +
+                '<p class="uppercase tracking-widest text-[#D8C9B5]">KLAY Brand Identity System</p>' +
+                '<p class="text-white/80 leading-relaxed">Defined the complete brand system for KLAY: named color tokens, a bespoke typeface stack, and a signature visual motif unifying the desktop studio interface with creator-facing launch materials.</p>' +
+              '</div>'
+            );
+          }
+        },
+        veilops: {
+          kicker: 'Flagship 04 · CICADA 2026 Hackathon',
+          title: 'VEILOPS — ZERO-TRUST AIOPS',
+          render: function () {
+            return (
+              '<p class="text-sm text-[#4E4942] leading-relaxed">VeilOps solves a core enterprise observability dilemma: teams need real-time cloud AIOps dashboards without leaking raw logs, credentials, passwords, or private IPs outside their perimeter. Tier 1 scrubs secrets locally, seals egress batches with a canonical SHA-256 Signal Passport, buffers durably in SQLite WAL, and runs EWMA + Z-score anomaly detection with policy-gated safe remediation before syncing typed metadata to Supabase Realtime.</p>' +
+              '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">' +
+                '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-mono-tech text-2xl font-semibold">1.84s</p><p class="text-[11px] text-[#5F5951]">Event→Render p95</p></div>' +
+                '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-mono-tech text-2xl font-semibold">1.15s</p><p class="text-[11px] text-[#5F5951]">Breach→Alert p95</p></div>' +
+                '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-mono-tech text-2xl font-semibold">30.0s</p><p class="text-[11px] text-[#5F5951]">Offline Detection</p></div>' +
+                '<div class="p-4 rounded-xl bg-[#FAF8F3] border border-[#161513]/10"><p class="font-mono-tech text-2xl font-semibold">0 dup</p><p class="text-[11px] text-[#5F5951]">100% WAL Recovery</p></div>' +
+              '</div>' +
+              '<a href="https://github.com/awesomeizing/Hackathon" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-medium text-[#161513] underline underline-offset-4">Open VeilOps (Hackathon) Repository →</a>'
+            );
+          }
+        },
+        apparel: {
+          kicker: 'Flagship 05 · Computer Vision Research Pipeline',
+          title: 'TRI-CLASS APPAREL CLASSIFICATION',
+          render: function () {
+            return (
+              '<p class="text-sm text-[#4E4942] leading-relaxed">Standardized tri-class fashion classification benchmark (Indian, Western, Indo-Western) evaluated on a held-out 451-image test split using PyTorch. Under the Robust Training Protocol, ViT-B/16 achieved 86.47% accuracy and 86.49% balanced accuracy (86.49% macro F1), while ResNet-50 Robust achieved 85.81% accuracy with 100.0% recall and 98.04% precision on Western garments. Includes a local Flask inference web app and static research showcase.</p>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
+                '<img src="https://raw.githubusercontent.com/awesomeizing/Apparel-Classification/main/reports/gradcam_resnet50_1045.png" alt="Grad-CAM 1045" class="rounded-xl border border-[#161513]/10 bg-white p-2 cursor-pointer" data-lightbox="https://raw.githubusercontent.com/awesomeizing/Apparel-Classification/main/reports/gradcam_resnet50_1045.png" data-caption="ResNet-50 Grad-CAM Explainability Overlay" />' +
+                '<img src="https://raw.githubusercontent.com/awesomeizing/Apparel-Classification/main/reports/benchmark_resnet50_robust_confusion_matrix.png" alt="ResNet-50 Robust Confusion Matrix" class="rounded-xl border border-[#161513]/10 bg-white p-2 cursor-pointer" data-lightbox="https://raw.githubusercontent.com/awesomeizing/Apparel-Classification/main/reports/benchmark_resnet50_robust_confusion_matrix.png" data-caption="ResNet-50 Robust Confusion Matrix (85.81% Acc)" />' +
+              '</div>' +
+              '<a href="https://github.com/awesomeizing/Apparel-Classification" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-medium text-[#161513] underline underline-offset-4">Open Apparel-Classification Repository →</a>'
+            );
+          }
+        },
+        smartbin: {
+          kicker: 'Flagship 06 · IoT Hardware & Full-Stack Dashboard',
+          title: 'SMARTBIN+ WASTE MANAGEMENT',
+          render: function () {
+            return (
+              '<p class="text-sm text-[#4E4942] leading-relaxed">Faculty-supervised Major Project (Feb 2026 – Present) where I led a 4-member team to design and build an end-to-end IoT waste-monitoring system. Four ultrasonic sensors connected to an ESP32 microcontroller measure real-time bin fill distances and publish telemetry through Firebase and Vercel serverless APIs to a React + TypeScript dashboard for collection route prioritization, supported by a 25-slide technical review.</p>' +
+              '<div class="flex flex-wrap gap-4 pt-2">' +
+                '<a href="https://smart-bins-alpha.vercel.app" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-[#161513] text-[#FAF8F3] text-xs font-medium">Open Live Dashboard →</a>' +
+                '<a href="https://github.com/awesomeizing/SmartBin" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full border border-[#161513]/20 text-[#161513] text-xs font-medium">View GitHub Repo</a>' +
+              '</div>'
+            );
+          }
+        }
+      };
+
+      function openCaseModal(caseKey) {
+        const data = caseStudies[caseKey];
+        if (!data) return;
+        modalKicker.textContent = data.kicker;
+        modalTitle.textContent = data.title;
+        modalBody.innerHTML = data.render();
+        if (typeof data.afterRender === 'function') {
+          data.afterRender();
+        }
+        bindLightboxTriggers(modalBody);
+        modalBackdrop.classList.add('open');
+        modalPanel.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function closeCaseModal() {
+        modalBackdrop.classList.remove('open');
+        modalPanel.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.open-case-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openCaseModal(btn.getAttribute('data-case'));
+        });
+      });
+      modalClose.addEventListener('click', closeCaseModal);
+      modalBackdrop.addEventListener('click', closeCaseModal);
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      function openLightbox(src, caption) {
+        lightboxImg.src = src;
+        lightboxCaption.textContent = caption || '';
+        lightbox.classList.add('open');
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
+      }
+
+      function bindLightboxTriggers(root) {
+        (root || document).querySelectorAll('[data-lightbox]').forEach(function (el) {
+          if (el.dataset.lbBound) return;
+          el.dataset.lbBound = '1';
+          el.addEventListener('click', function (e) {
+            e.stopPropagation();
+            openLightbox(el.getAttribute('data-lightbox'), el.getAttribute('data-caption'));
+          });
+        });
+      }
+      bindLightboxTriggers(document);
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (lightbox.classList.contains('open')) closeLightbox();
+          else if (modalPanel.classList.contains('open')) closeCaseModal();
+        }
+      });
+
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2600);
+      }
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', function () {
+          const email = 'awesomeizing@gmail.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              showToast('Copied awesomeizing@gmail.com to clipboard');
+            }).catch(function () {
+              fallbackCopy(email);
+            });
+          } else {
+            fallbackCopy(email);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied awesomeizing@gmail.com to clipboard');
+        } catch (err) {
+          showToast('Email: awesomeizing@gmail.com');
+        }
+        document.body.removeChild(ta);
+      }
+
+      const backToTopBtn = document.getElementById('back-to-top-btn');
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        });
+      }
+    })();
+  </script>
 </body>
-
 </html>
