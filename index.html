@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sukesh: digital marketing portfolio</title>
+  <meta name="description"
+    content="Sukesh is a final-year CS student applying for digital marketing internships. Four case studies: brand strategy, social campaign, Meta Ads simulation, and an independent SEO audit.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sukesh: digital marketing portfolio">
+  <meta property="og:description"
+    content="Brand strategy, social campaign, Meta Ads simulation, and an independent SEO audit — four case studies by a final-year CS student seeking a digital marketing internship.">
+  <meta property="og:image" content="assets/og-image.webp">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Google Fonts: Bricolage Grotesque + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Skip link -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== TOP BAR ===== -->
+  <header class="topbar" role="banner">
+    <span class="topbar__name">Sukesh</span>
+    <nav class="topbar__nav" aria-label="Page sections">
+      <a href="#work">Work</a>
+      <a href="#seo">SEO</a>
+      <a href="#design">Design</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Toggle theme">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="5" class="sun-icon" />
+        <line x1="12" y1="2" x2="12" y2="4" class="sun-ray" />
+        <line x1="12" y1="20" x2="12" y2="22" class="sun-ray" />
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" class="sun-ray" />
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" class="sun-ray" />
+        <line x1="2" y1="12" x2="4" y2="12" class="sun-ray" />
+        <line x1="20" y1="12" x2="22" y2="12" class="sun-ray" />
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" class="sun-ray" />
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" class="sun-ray" />
+        <path class="moon-icon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main id="main">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero__text">
+        <h1 class="hero__name">Sukesh</h1>
+        <p class="hero__tagline">I plan social and performance campaigns, then design and model them.</p>
+        <p class="hero__sub">Final-year Computer Science student seeking a social media and performance marketing
+          internship in India.</p>
+
+        <p class="disclosure disclosure--fictional">
+          <strong>Heads up:</strong> AeroRun is a fictional brand. All AeroRun work below is self-initiated concept work
+          — not a real client, not commissioned by Nike. Every result is simulated or a target, not real performance
+          data.
+        </p>
+
+        <nav class="hero__links" aria-label="Contact links">
+          <a href="mailto:awesomeizing@gmail.com" class="btn btn--primary">Email me</a>
+          <a href="https://www.linkedin.com/in/sukesh-%C3%B8-919b52320/" class="btn btn--outline" target="_blank"
+            rel="noopener">LinkedIn</a>
+          <a href="https://github.com/awesomeizing" class="btn btn--outline" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+
+      <!-- Creative strip: AeroRun posts -->
+      <div class="hero__strip" aria-label="AeroRun creative preview" role="img">
+        <div class="strip__inner">
+          <img src="assets/p02-post-p01.webp" alt="AeroRun Instagram post — style content" width="300" height="375"
+            class="strip__img strip__img--mid">
+          <img src="assets/p02-post-p03.webp" alt="AeroRun Instagram post — lifestyle" width="300" height="375"
+            class="strip__img strip__img--high">
+          <img src="assets/p02-post-p05.webp" alt="AeroRun Instagram post — product feature" width="300" height="375"
+            class="strip__img strip__img--mid">
+          <img src="assets/p02-post-p08.webp" alt="AeroRun Instagram post — community" width="300" height="375"
+            class="strip__img strip__img--low">
+          <img src="assets/p02-post-p09.webp" alt="AeroRun Instagram post — offer" width="300" height="375"
+            class="strip__img strip__img--mid">
+          <img src="assets/p02-post-p12.webp" alt="AeroRun Instagram post — final campaign" width="300" height="375"
+            class="strip__img strip__img--high">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AERORUN CASE STUDIES ===== -->
+    <section id="work" class="section" aria-labelledby="work-heading">
+      <div class="section__inner">
+        <div class="section__label">Concept work</div>
+        <h2 id="work-heading" class="section__heading">AeroRun campaign case studies</h2>
+        <p class="section__intro">AeroRun is a fictional ₹5,999 style-led sneaker for 18–25-year-olds in India\u2019s
+          metros. Three case studies cover the full campaign journey from strategy to paid ads.</p>
+        <p class="disclosure disclosure--fictional">Concept work for a fictional brand. All results are simulated.</p>
+
+        <!-- Case study A: Launch Strategy -->
+        <article class="casestudy" id="casestudy-a" aria-labelledby="cs-a-heading">
+          <div class="casestudy__header">
+            <div class="casestudy__meta">
+              <span class="tag">Strategy</span>
+              <span class="tag">Nov 2026</span>
+            </div>
+            <h3 id="cs-a-heading" class="casestudy__title">A — Launch strategy</h3>
+            <p class="casestudy__summary">A 32-page strategy report and 12-slide executive deck for a ₹1,00,000
+              Instagram and Facebook launch. Covers three personas, a customer journey map, competitor and price
+              analysis, positioning, funnel and budget.</p>
+          </div>
+
+          <div class="casestudy__gallery" data-lightbox-group="cs-a">
+            <button class="gallery__item" data-src="assets/p01-positioning-map.webp"
+              data-alt="AeroRun positioning map comparing style vs. price across competitors"
+              aria-label="View positioning map">
+              <img src="assets/p01-positioning-map.webp" alt="AeroRun positioning map" width="400" height="225"
+                loading="lazy">
+              <span class="gallery__caption">Positioning map</span>
+            </button>
+            <button class="gallery__item" data-src="assets/p01-funnel.webp"
+              data-alt="AeroRun marketing funnel from awareness to purchase" aria-label="View funnel diagram">
+              <img src="assets/p01-funnel.webp" alt="AeroRun marketing funnel" width="400" height="225" loading="lazy">
+              <span class="gallery__caption">Marketing funnel</span>
+            </button>
+            <button class="gallery__item" data-src="assets/p01-journey-map.webp"
+              data-alt="AeroRun customer journey map across touchpoints" aria-label="View journey map">
+              <img src="assets/p01-journey-map.webp" alt="Customer journey map" width="400" height="225" loading="lazy">
+              <span class="gallery__caption">Customer journey map</span>
+            </button>
+            <button class="gallery__item gallery__item--see-all" data-lightbox-extra="cs-a-extra"
+              aria-label="See all strategy images">
+              <span class="see-all__label">See all<br>images</span>
+            </button>
+          </div>
+
+          <!-- Hidden extra images for lightbox -->
+          <div class="lightbox-extras" id="cs-a-extra" hidden>
+            <button class="gallery__item" data-src="assets/p01-persona-aarav.webp"
+              data-alt="AeroRun persona: Aarav, 22, Delhi — style-first sneaker buyer" aria-label="View persona Aarav">
+              <img src="assets/p01-persona-aarav.webp" alt="Persona: Aarav" width="300" height="375" loading="lazy">
+            </button>
+            <button class="gallery__item" data-src="assets/p01-persona-meera.webp"
+              data-alt="AeroRun persona: Meera, 20, Mumbai — fashion-conscious college student"
+              aria-label="View persona Meera">
+              <img src="assets/p01-persona-meera.webp" alt="Persona: Meera" width="300" height="375" loading="lazy">
+            </button>
+            <button class="gallery__item" data-src="assets/p01-persona-kabir.webp"
+              data-alt="AeroRun persona: Kabir, 24, Bengaluru — comfort-first everyday wearer"
+              aria-label="View persona Kabir">
+              <img src="assets/p01-persona-kabir.webp" alt="Persona: Kabir" width="300" height="375" loading="lazy">
+            </button>
+            <button class="gallery__item" data-src="assets/p01-price-ladder.webp"
+              data-alt="AeroRun price ladder positioning AeroRun against competitors" aria-label="View price ladder">
+              <img src="assets/p01-price-ladder.webp" alt="Price ladder" width="400" height="225" loading="lazy">
+            </button>
+            <button class="gallery__item" data-src="assets/p01-budget.webp"
+              data-alt="AeroRun campaign budget breakdown across channels" aria-label="View budget breakdown">
+              <img src="assets/p01-budget.webp" alt="Budget breakdown" width="400" height="225" loading="lazy">
+            </button>
+          </div>
+
+          <div class="casestudy__links">
+            <a href="https://github.com/awesomeizing/AeroRun" class="btn btn--outline btn--sm" target="_blank"
+              rel="noopener">GitHub repo</a>
+            <a href="https://github.com/awesomeizing/AeroRun/blob/main/AeroRun-Strategy-Report.pdf"
+              class="btn btn--outline btn--sm" target="_blank" rel="noopener">Strategy report (PDF)</a>
+          </div>
+        </article>
+
+        <!-- Case study B: Social Campaign -->
+        <article class="casestudy" id="casestudy-b" aria-labelledby="cs-b-heading">
+          <div class="casestudy__header">
+            <div class="casestudy__meta">
+              <span class="tag">Social media</span>
+              <span class="tag">Nov 2026</span>
+            </div>
+            <h3 id="cs-b-heading" class="casestudy__title">B — 30-day social campaign</h3>
+            <p class="casestudy__summary">Campaign window: 11 Jan – 9 Feb 2027, Instagram and Facebook. 50 designed
+              creatives across four content pillars — Style (40%), Proof (25%), Community (25%), Offer (10%) — with a
+              creator budget of ₹25,000. Deliverables include a 17-slide deck, 35-page strategy document, 8 Reel scripts
+              and 28 captions.</p>
+          </div>
+
+          <!-- Posts row (hero strip repeated here) -->
+          <div class="casestudy__gallery casestudy__gallery--posts" data-lightbox-group="cs-b-posts">
+            <button class="gallery__item" data-src="assets/p02-post-p01.webp" data-alt="AeroRun Instagram post P01"
+              aria-label="View post P01">
+              <img src="assets/p02-post-p01.webp" alt="AeroRun Instagram post — style" width="300" height="375"
+                loading="lazy">
+            </button>
+            <button class="gallery__item" data-src="assets/p02-post-p03.webp" data-alt="AeroRun Instagram post P03"
+              aria-label="View post P03">
+              <img src="assets/p02-post-p03.webp" alt="AeroRun Instagram post — lifestyle" width="300" height="375"
+                loading="lazy">
+            </button>
+            <button class="gallery__item" data-src="assets/p02-post-p05.webp" data-alt="AeroRun Instagram post P05"
+              aria-label="View post P05">
+              <img src="assets/p02-post-p05.webp" alt="AeroRun Instagram post — product" width="300" height="375"
+                loading="lazy">
+            </button>
+            <button class="gallery__item" data-src="assets/p02-post-p08.webp" data-alt="AeroRun Instagram post P08"
+              aria-label="View post P08">
+              <img src="assets/p02-post-p08.webp" alt="AeroRun Instagram post — community" width="300" height="375"
+                loading="lazy">
+            </button>
+            <button class="gallery__item" data-src="assets/p02-post-p09.webp" data-alt="AeroRun Instagram post P09"
+              aria-label="View post P09">
+              <img src="assets/p02-post-p09.webp" alt="AeroRun Instagram post — offer" width="300" height="375"
+                loading="lazy">
+            </button>
+            <button class="gallery__item" data-src="assets/p02-post-p12.webp" data-alt="AeroRun Instagram post P12"
+              aria-label="View post P12">
+              <img src="assets/p02-post-p12.webp" alt="AeroRun Instagram post — closing" width="300" height="375"
+                loading="lazy">
+            </button>
+          </div>
+
+          <!-- Carousel set (horizontally scrollable) -->
+          <div class="b-creatives">
+            <div class="b-creatives__col">
+              <h4 class="b-creatives__label">Carousel</h4>
+              <div class="scroll-row" role="list" aria-label="AeroRun carousel slides C01">
+                <button class="gallery__item scroll-row__item" data-src="assets/p02-carousel-c01-1.webp"
+                  data-alt="Carousel slide 1 of 5" role="listitem" aria-label="Carousel slide 1">
+                  <img src="assets/p02-carousel-c01-1.webp" alt="Carousel slide 1" width="240" height="300"
+                    loading="lazy">
+                </button>
+                <button class="gallery__item scroll-row__item" data-src="assets/p02-carousel-c01-2.webp"
+                  data-alt="Carousel slide 2 of 5" role="listitem" aria-label="Carousel slide 2">
+                  <img src="assets/p02-carousel-c01-2.webp" alt="Carousel slide 2" width="240" height="300"
+                    loading="lazy">
+                </button>
+                <button class="gallery__item scroll-row__item" data-src="assets/p02-carousel-c01-3.webp"
+                  data-alt="Carousel slide 3 of 5" role="listitem" aria-label="Carousel slide 3">
+                  <img src="assets/p02-carousel-c01-3.webp" alt="Carousel slide 3" width="240" height="300"
+                    loading="lazy">
+                </button>
+                <button class="gallery__item scroll-row__item" data-src="assets/p02-carousel-c01-4.webp"
+                  data-alt="Carousel slide 4 of 5" role="listitem" aria-label="Carousel slide 4">
+                  <img src="assets/p02-carousel-c01-4.webp" alt="Carousel slide 4" width="240" height="300"
+                    loading="lazy">
+                </button>
+                <button class="gallery__item scroll-row__item" data-src="assets/p02-carousel-c01-5.webp"
+                  data-alt="Carousel slide 5 of 5" role="listitem" aria-label="Carousel slide 5">
+                  <img src="assets/p02-carousel-c01-5.webp" alt="Carousel slide 5" width="240" height="300"
+                    loading="lazy">
+                </button>
+              </div>
+            </div>
+
+            <div class="b-creatives__col">
+              <h4 class="b-creatives__label">Stories</h4>
+              <div class="scroll-row" role="list" aria-label="AeroRun Story frames">
+                <button class="gallery__item scroll-row__item" data-src="assets/p02-story-s01-1.webp"
+                  data-alt="AeroRun Story frame S01" role="listitem" aria-label="Story S01">
+                  <img src="assets/p02-story-s01-1.webp" alt="Story frame S01" width="135" height="240" loading="lazy">
+                </button>
+                <button class="gallery__item scroll-row__item" data-src="assets/p02-story-s02-1.webp"
+                  data-alt="AeroRun Story frame S02" role="listitem" aria-label="Story S02">
+                  <img src="assets/p02-story-s02-1.webp" alt="Story frame S02" width="135" height="240" loading="lazy">
+                </button>
+                <button class="gallery__item scroll-row__item" data-src="assets/p02-story-s03-2.webp"
+                  data-alt="AeroRun Story frame S03" role="listitem" aria-label="Story S03">
+                  <img src="assets/p02-story-s03-2.webp" alt="Story frame S03" width="135" height="240" loading="lazy">
+                </button>
+                <button class="gallery__item scroll-row__item" data-src="assets/p02-story-s05-1.webp"
+                  data-alt="AeroRun Story frame S05" role="listitem" aria-label="Story S05">
+                  <img src="assets/p02-story-s05-1.webp" alt="Story frame S05" width="135" height="240" loading="lazy">
+                </button>
+              </div>
+            </div>
+
+            <div class="b-creatives__col">
+              <h4 class="b-creatives__label">Reel covers</h4>
+              <div class="scroll-row" role="list" aria-label="AeroRun Reel covers">
+                <button class="gallery__item scroll-row__item" data-src="assets/p02-reel-r01-cover.webp"
+                  data-alt="AeroRun Reel cover R01" role="listitem" aria-label="Reel cover R01">
+                  <img src="assets/p02-reel-r01-cover.webp" alt="Reel cover R01" width="135" height="240"
+                    loading="lazy">
+                </button>
+                <button class="gallery__item scroll-row__item" data-src="assets/p02-reel-r02-cover.webp"
+                  data-alt="AeroRun Reel cover R02" role="listitem" aria-label="Reel cover R02">
+                  <img src="assets/p02-reel-r02-cover.webp" alt="Reel cover R02" width="135" height="240"
+                    loading="lazy">
+                </button>
+                <button class="gallery__item scroll-row__item" data-src="assets/p02-reel-r03-cover.webp"
+                  data-alt="AeroRun Reel cover R03" role="listitem" aria-label="Reel cover R03">
+                  <img src="assets/p02-reel-r03-cover.webp" alt="Reel cover R03" width="135" height="240"
+                    loading="lazy">
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="casestudy__links">
+            <a href="https://github.com/awesomeizing/AeroRun-Social" class="btn btn--outline btn--sm" target="_blank"
+              rel="noopener">GitHub repo</a>
+          </div>
+        </article>
+
+        <!-- Case study C: Meta Ads -->
+        <article class="casestudy" id="casestudy-c" aria-labelledby="cs-c-heading">
+          <div class="casestudy__header">
+            <div class="casestudy__meta">
+              <span class="tag">Performance marketing</span>
+              <span class="tag">Nov 2026</span>
+            </div>
+            <h3 id="cs-c-heading" class="casestudy__title">C — Meta Ads performance simulation</h3>
+            <p class="casestudy__summary">A ₹1,00,000 30-day Meta Ads plan with an editable Excel model — three
+              scenarios (conservative, expected, optimistic), audience and funnel analysis, and a budget optimiser.
+              Includes 23-page case study, 6 ad mockups across three concepts, and a landing-page wireframe. All numbers
+              below are simulated targets.</p>
+          </div>
+
+          <!-- Simulated stats -->
+          <div class="stats-row">
+            <div class="stat">
+              <span class="stat__value">₹1,695</span>
+              <span class="stat__label">Simulated CPA (expected case)</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value">₹1,738</span>
+              <span class="stat__label">Break-even CPA</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value">3.54×</span>
+              <span class="stat__label">Simulated ROAS</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value">59</span>
+              <span class="stat__label">Simulated sales</span>
+            </div>
+          </div>
+          <p class="stats-note"><em>All figures are simulated. The model shows the campaign roughly breaks even at the
+              expected case. Key finding: the landing page is the biggest leak at a 4.5% add-to-cart rate.</em></p>
+
+          <!-- Wide ads-overview image (scrollable on mobile) -->
+          <div class="wide-scroll">
+            <button class="gallery__item wide-scroll__btn" data-src="assets/p03-ads-overview.webp"
+              data-alt="Overview of all six AeroRun ad mockups across three creative concepts"
+              aria-label="View all ad mockups">
+              <img src="assets/p03-ads-overview.webp" alt="All six AeroRun ad mockups" width="1600" height="600"
+                loading="lazy">
+            </button>
+          </div>
+
+          <div class="casestudy__gallery" data-lightbox-group="cs-c">
+            <button class="gallery__item" data-src="assets/p03-campaign-structure.webp"
+              data-alt="AeroRun Meta Ads campaign structure diagram" aria-label="View campaign structure">
+              <img src="assets/p03-campaign-structure.webp" alt="Campaign structure" width="400" height="225"
+                loading="lazy">
+              <span class="gallery__caption">Campaign structure</span>
+            </button>
+            <button class="gallery__item" data-src="assets/p03-landing-page-wireframe.webp"
+              data-alt="Landing page wireframe showing the funnel leak point" aria-label="View landing page wireframe">
+              <img src="assets/p03-landing-page-wireframe.webp" alt="Landing page wireframe" width="400" height="225"
+                loading="lazy">
+              <span class="gallery__caption">Landing page wireframe</span>
+            </button>
+            <button class="gallery__item" data-src="assets/p03-ad-1A.webp"
+              data-alt="Ad mockup 1A — Featherweight concept" aria-label="View ad mockup 1A">
+              <img src="assets/p03-ad-1A.webp" alt="Ad mockup — Featherweight concept" width="300" height="375"
+                loading="lazy">
+              <span class="gallery__caption">Ad — Featherweight</span>
+            </button>
+            <button class="gallery__item" data-src="assets/p03-ad-2A.webp"
+              data-alt="Ad mockup 2A — Street Proof concept" aria-label="View ad mockup 2A">
+              <img src="assets/p03-ad-2A.webp" alt="Ad mockup — Street Proof concept" width="300" height="375"
+                loading="lazy">
+              <span class="gallery__caption">Ad — Street Proof</span>
+            </button>
+            <button class="gallery__item" data-src="assets/p03-ad-3A.webp" data-alt="Ad mockup 3A — Smart Pick concept"
+              aria-label="View ad mockup 3A">
+              <img src="assets/p03-ad-3A.webp" alt="Ad mockup — Smart Pick concept" width="300" height="375"
+                loading="lazy">
+              <span class="gallery__caption">Ad — Smart Pick</span>
+            </button>
+          </div>
+
+          <div class="casestudy__links">
+            <a href="https://github.com/awesomeizing/AeroRun-Meta-Ads" class="btn btn--outline btn--sm" target="_blank"
+              rel="noopener">GitHub repo</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== COMET SEO AUDIT ===== -->
+    <section id="seo" class="section section--alt" aria-labelledby="seo-heading">
+      <div class="section__inner">
+        <div class="section__label">Real brand · Independent audit</div>
+        <h2 id="seo-heading" class="section__heading">Comet SEO audit</h2>
+        <p class="disclosure disclosure--real">
+          Independent educational audit. Not commissioned by, affiliated with or endorsed by Comet. Data comes from a
+          public crawl and Lighthouse runs on 24 Nov 2026 — the site may have changed since.
+        </p>
+
+        <article class="casestudy" id="casestudy-d" aria-labelledby="cs-d-heading">
+          <div class="casestudy__header">
+            <div class="casestudy__meta">
+              <span class="tag">SEO</span>
+              <span class="tag">Nov 2026</span>
+            </div>
+            <h3 id="cs-d-heading" class="casestudy__title">wearcomet.com — full SEO audit</h3>
+            <p class="casestudy__summary">An independent audit of Comet, an Indian direct-to-consumer sneaker brand on
+              Shopify. Method: Python crawler (21 pages returned data; 12 more were rate-limited by Shopify), Chrome
+              Lighthouse across three page types, and a sitemap review (444 URLs). Deliverables: a 20-page report,
+              12-slide deck, 8-tab Excel workbook, 90-day growth roadmap and three full SEO articles aimed at buyer
+              search queries.</p>
+          </div>
+
+          <!-- Key findings -->
+          <div class="findings-grid">
+            <div class="finding">
+              <span class="finding__score finding__score--good">92</span>
+              <span class="finding__label">Lighthouse SEO score (all 3 page types)</span>
+            </div>
+            <div class="finding">
+              <span class="finding__score finding__score--warn">81 / 81 / 66</span>
+              <span class="finding__label">Accessibility (home / collection / product)</span>
+            </div>
+            <div class="finding">
+              <span class="finding__score finding__score--warn">65 / 65 / 62</span>
+              <span class="finding__label">Best Practices (home / collection / product)</span>
+            </div>
+            <div class="finding">
+              <span class="finding__score finding__score--issue">12 issues</span>
+              <span class="finding__label">Total issues found (critical to low)</span>
+            </div>
+          </div>
+
+          <div class="comet-columns">
+            <div class="comet-col">
+              <h4 class="comet-col__heading">Findings</h4>
+              <ul class="comet-list">
+                <li>More than half of images checked had no alt text</li>
+                <li>Several pages had no meta description</li>
+                <li>Boilerplate H2 headings repeated across pages</li>
+                <li>Very few blog articles — a significant content gap</li>
+              </ul>
+            </div>
+            <div class="comet-col">
+              <h4 class="comet-col__heading">Strengths</h4>
+              <ul class="comet-list comet-list--positive">
+                <li>HTTPS enforced sitewide</li>
+                <li>robots.txt correctly configured</li>
+                <li>Canonical tags in place</li>
+                <li>AI-crawler policy (llms.txt) present</li>
+              </ul>
+            </div>
+            <div class="comet-col">
+              <h4 class="comet-col__heading">90-day plan</h4>
+              <ul class="comet-list">
+                <li>Phase 1 — Foundation: fix critical technical issues</li>
+                <li>Phase 2 — Content: alt text, meta descriptions, blog articles</li>
+                <li>Phase 3 — Growth: keyword targeting, internal linking, monitoring</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Visuals -->
+          <div class="casestudy__gallery" data-lightbox-group="cs-d">
+            <button class="gallery__item gallery__item--featured" data-src="assets/p04-01-seo-score-dashboard.webp"
+              data-alt="Comet SEO score dashboard — Lighthouse scores across three page types"
+              aria-label="View SEO score dashboard">
+              <img src="assets/p04-01-seo-score-dashboard.webp" alt="Comet SEO score dashboard" width="800" height="450"
+                loading="lazy">
+              <span class="gallery__caption">SEO score dashboard</span>
+            </button>
+            <button class="gallery__item gallery__item--featured" data-src="assets/p04-02-issues-breakdown.webp"
+              data-alt="Breakdown of 12 issues by severity — critical, high, medium and low"
+              aria-label="View issues breakdown">
+              <img src="assets/p04-02-issues-breakdown.webp" alt="Issues breakdown chart" width="800" height="450"
+                loading="lazy">
+              <span class="gallery__caption">Issues breakdown</span>
+            </button>
+            <button class="gallery__item" data-src="assets/p04-04-roadmap.webp"
+              data-alt="90-day organic growth roadmap in three phases" aria-label="View 90-day roadmap">
+              <img src="assets/p04-04-roadmap.webp" alt="90-day growth roadmap" width="400" height="225" loading="lazy">
+              <span class="gallery__caption">90-day roadmap</span>
+            </button>
+            <button class="gallery__item" data-src="assets/p04-05-keyword-strategy.webp"
+              data-alt="Keyword strategy map for running shoes and sneaker categories"
+              aria-label="View keyword strategy">
+              <img src="assets/p04-05-keyword-strategy.webp" alt="Keyword strategy" width="400" height="225"
+                loading="lazy">
+              <span class="gallery__caption">Keyword strategy</span>
+            </button>
+            <button class="gallery__item" data-src="assets/p04-06-competitor-landscape.webp"
+              data-alt="Competitor landscape analysis across SEO metrics" aria-label="View competitor landscape">
+              <img src="assets/p04-06-competitor-landscape.webp" alt="Competitor landscape" width="400" height="225"
+                loading="lazy">
+              <span class="gallery__caption">Competitor landscape</span>
+            </button>
+          </div>
+
+          <div class="casestudy__links">
+            <a href="https://github.com/awesomeizing/Comet-SEO-Audit" class="btn btn--outline btn--sm" target="_blank"
+              rel="noopener">GitHub repo</a>
+            <a href="https://github.com/awesomeizing/Comet-SEO-Audit/blob/main/Comet-SEO-Audit.pdf"
+              class="btn btn--outline btn--sm" target="_blank" rel="noopener">Audit report (PDF)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== DESIGN & BRAND WORK ===== -->
+    <section id="design" class="section" aria-labelledby="design-heading">
+      <div class="section__inner">
+        <div class="section__label">Design work</div>
+        <h2 id="design-heading" class="section__heading">Design and brand work</h2>
+
+        <!-- Monk Bee -->
+        <article class="design-entry" aria-labelledby="monkbee-heading">
+          <h3 id="monkbee-heading" class="design-entry__title">Monk Bee — Instagram poster design</h3>
+          <p class="design-entry__meta">28-day CBT workbook brand · Canva · 2026</p>
+          <p class="design-entry__desc">Two Instagram poster concepts for the workbook launch. Poster 1 is typographic —
+            \u201cPause. Notice. Reframe.\u201d — with a blue, yellow and coral palette and clear headline hierarchy.
+            Poster 2 is photo-led — \u201cCatch the thought. Question the story.\u201d — with a sans-serif headline and
+            an italic serif accent. Both include a brand palette and a call to action.</p>
+
+          <div class="casestudy__gallery" data-lightbox-group="monkbee" id="monkbee-gallery">
+            <button class="gallery__item" data-src="assets/monkbee-1.webp"
+              data-alt="Monk Bee poster design — typographic concept in Canva" aria-label="View Monk Bee poster 1">
+              <img src="assets/monkbee-1.webp" alt="Monk Bee poster 1 — typographic concept" width="600" height="302"
+                loading="lazy">
+              <span class="gallery__caption">Poster concept 1</span>
+            </button>
+            <button class="gallery__item" data-src="assets/monkbee-2.webp"
+              data-alt="Monk Bee poster design — photo-led concept in Canva" aria-label="View Monk Bee poster 2">
+              <img src="assets/monkbee-2.webp" alt="Monk Bee poster 2 — photo-led concept" width="600" height="224"
+                loading="lazy">
+              <span class="gallery__caption">Poster concept 2</span>
+            </button>
+            <button class="gallery__item" data-src="assets/monkbee-3.webp" data-alt="Monk Bee poster design — variant 3"
+              aria-label="View Monk Bee poster 3">
+              <img src="assets/monkbee-3.webp" alt="Monk Bee poster variant 3" width="600" height="224" loading="lazy">
+              <span class="gallery__caption">Poster variant 3</span>
+            </button>
+            <button class="gallery__item" data-src="assets/monkbee-4.webp" data-alt="Monk Bee poster design — variant 4"
+              aria-label="View Monk Bee poster 4">
+              <img src="assets/monkbee-4.webp" alt="Monk Bee poster variant 4" width="600" height="264" loading="lazy">
+              <span class="gallery__caption">Poster variant 4</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- KLAY -->
+        <article class="design-entry" aria-labelledby="klay-heading">
+          <h3 id="klay-heading" class="design-entry__title">KLAY — brand identity for a short-form video app</h3>
+          <p class="design-entry__meta">Personal project · Design system · Jul 2026 – present</p>
+          <p class="design-entry__desc">Brand identity for a short-form video desktop app: a design system with named
+            colour tokens, a typeface stack and an aperture-iris ring as the signature visual motif. The identity
+            defines how the app looks and feels across UI states.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== LEADERSHIP ===== -->
+    <section id="leadership" class="section section--alt" aria-labelledby="leadership-heading">
+      <div class="section__inner">
+        <div class="section__label">Beyond the desk</div>
+        <h2 id="leadership-heading" class="section__heading">Leadership</h2>
+
+        <div class="leadership-grid">
+          <article class="leadership-entry">
+            <h3 class="leadership-entry__title">Fashion team lead — college</h3>
+            <p class="leadership-entry__desc">Led the college\u2019s fashion team to a 2nd-place finish at a college
+              competition.</p>
+          </article>
+          <article class="leadership-entry">
+            <h3 class="leadership-entry__title">Team lead of 4 — SmartBin+ major project</h3>
+            <p class="leadership-entry__meta">Faculty-supervised · Feb 2026 – present</p>
+            <p class="leadership-entry__desc">Led a 4-member team to design and build an IoT waste-monitoring system.
+              Delivered a 25-slide technical review to the faculty panel.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section section--contact" aria-labelledby="contact-heading">
+      <div class="section__inner section__inner--narrow">
+        <h2 id="contact-heading" class="section__heading">Get in touch</h2>
+        <p class="contact__sub">I\u2019m looking for a digital marketing internship — social media, performance or SEO.
+          If the work above looks like a fit, I\u2019d love to hear from you.</p>
+
+        <div class="contact__links">
+          <a href="mailto:awesomeizing@gmail.com" class="contact__link">awesomeizing@gmail.com</a>
+          <a href="https://www.linkedin.com/in/sukesh-%C3%B8-919b52320/" class="contact__link" target="_blank"
+            rel="noopener">LinkedIn →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== LIGHTBOX DIALOG ===== -->
+  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+    <div class="lightbox__inner">
+      <button class="lightbox__close" id="lightboxClose" aria-label="Close image viewer">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous image">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+      <figure class="lightbox__figure">
+        <img src="" alt="" id="lightboxImg" class="lightbox__img">
+        <figcaption id="lightboxCaption" class="lightbox__caption"></figcaption>
+      </figure>
+      <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next image">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+      <div class="lightbox__count" id="lightboxCount" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
